@@ -1,0 +1,1016 @@
+%=====================================================================
+%  PROYECTO TÉCNICO · ARIA 2.0
+%  Asistente de Respuesta Inteligente Argumentada
+%  Universidad Técnica Particular de Loja
+%
+%  Overleaf: sube este archivo, UTPL.png (en la raíz) y la carpeta
+%  figuras/ completa. Compila con pdfLaTeX dos veces.
+%  figuras/ debe contener: fig_problema.png, fig_preocupaciones.png,
+%  fig_requisitos.png, fig_fases.png, fig_idiomas.png (las vuestras) y
+%  las capturas captura_*.png incluidas en esta carpeta.
+%  Si falta una imagen, aparece un recuadro con su nombre en lugar de un error.
+%  Los diagramas de arquitectura, flujo, ingesta y datos son TikZ.
+%
+%  Los valores marcados con [pend.] se completan con los resultados reales:
+%   · Batería beta:  npm run bateria -- --pausa 30
+%   · Recuperación:  npm run evaluar   (genera un .tex con las filas del Cuadro)
+%   · Prueba SUS:    DOCUMENTACION/PRUEBA_USUARIOS_SUS.md
+%=====================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-noshorthands]{babel}%
+  \decimalpoint
+}{%
+  \renewcommand{\tablename}{Cuadro}%
+  \renewcommand{\figurename}{Figura}%
+}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figuras/}{./}}
+\setkeys{Gin}{draft=false}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\hbadness=10000
+\vbadness=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=linkrojo,citecolor=citeverde,urlcolor=azulutpl]{hyperref}
+
+%--------------------- Colores institucionales ----------------------
+\definecolor{azulutpl}{RGB}{0,82,155}
+\definecolor{linkrojo}{RGB}{170,0,0}
+\definecolor{citeverde}{RGB}{0,110,60}
+\definecolor{grisclaro}{RGB}{240,243,247}
+\definecolor{ambar}{RGB}{196,120,0}
+
+%--------------------- Estilos TikZ ---------------------------------
+\tikzset{
+  caja/.style={draw=azulutpl, fill=grisclaro, rounded corners=3pt, thick,
+               align=center, font=\footnotesize, minimum height=0.9cm, text width=#1},
+  caja/.default=3cm,
+  svc/.style={caja=#1, fill=white, draw=gray!70},
+  svc/.default=2.3cm,
+  db/.style={caja=#1, draw=citeverde, fill=citeverde!8},
+  db/.default=3cm,
+  opt/.style={svc=#1, dashed},
+  opt/.default=2.3cm,
+  web/.style={caja=#1, draw=ambar, fill=ambar!10},
+  web/.default=3cm,
+  fin/.style={caja=#1, draw=citeverde, fill=citeverde!10},
+  fin/.default=3cm,
+  alto/.style={caja=#1, draw=linkrojo, fill=linkrojo!8},
+  alto/.default=3cm,
+  dec/.style={draw=azulutpl, fill=white, thick, diamond, aspect=2.2, align=center, font=\footnotesize, inner sep=1pt},
+  flecha/.style={-{Stealth[length=2.2mm]}, thick, azulutpl},
+  rot/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt, align=center},
+  grupo/.style={draw=gray!60, dashed, rounded corners=6pt, inner sep=7pt}
+}
+
+%--------------------- Datos del documento --------------------------
+\newcommand{\tituloinv}{ARIA: chatbot con recuperación aumentada para el análisis de dilemas éticos}
+\newcommand{\periodo}{octubre 2026 - enero 2027}
+\newcommand{\integranteuno}{Josue Quinche}
+\newcommand{\integrantedos}{Jean Iñiguez}
+\newcommand{\autores}{Josue Quinche y Jean Iñiguez}
+\newcommand{\docente}{Luis Rodrigo Barba Guamán}
+\newcommand{\asignatura}{Introducción a la Inteligencia Artificial}
+\newcommand{\tipotrabajo}{Proyecto de desarrollo de un chatbot}
+% Marca visible para los valores que deben completarse con datos reales
+\newcommand{\pend}{\textcolor{ambar}{\textit{[pend.]}}}
+% Imagen que, si falta, se sustituye por un recuadro con su nombre
+\newcommand{\figura}[2]{\IfFileExists{figuras/#2}{\includegraphics[width=#1]{#2}}{\IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\fbox{\parbox[c][3cm][c]{#1}{\centering\ttfamily\small falta \detokenize{#2}}}}}}
+
+%--------------------- Encabezado y pie de página -------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{%
+  \begin{minipage}{0.75\textwidth}
+    \raggedleft
+    {\color{azulutpl}\bfseries\large \tituloinv}\\[-2pt]
+    {\color{azulutpl}\small \periodo}\\[-2pt]
+    {\small \autores}
+  \end{minipage}}
+\fancyfoot[L]{\small Proyecto técnico: ARIA}
+\fancyfoot[R]{\small Página \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.8pt}
+\setlength{\headheight}{48pt}
+\addtolength{\topmargin}{-6pt}
+\setlength{\parindent}{1.2em}
+
+\begin{document}
+
+%=====================================================================
+%  PORTADA
+%=====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.2cm}
+{\LARGE Universidad Técnica Particular de Loja}\\[0.4cm]
+{\large \asignatura}\\[0.6cm]
+{\LARGE\bfseries \tipotrabajo}\\[1.8cm]
+{\large Integrantes}\\[0.3cm]
+{\large\color{azulutpl} \integranteuno}\\[0.2cm]
+{\large\color{azulutpl} \integrantedos}\\[1.0cm]
+{\color{azulutpl}\Large\scshape ARIA: Asistente de Respuesta\\[0.2cm]
+Inteligente Argumentada}\\[1.6cm]
+\figura{4.5cm}{UTPL.png}
+\vspace{1.8cm}
+
+{\large Docente}\\[0.2cm]
+{\large \docente}\\[2.4cm]
+{\large \periodo}
+\end{center}
+\end{titlepage}
+
+%=====================================================================
+%  RESUMEN Y ABSTRACT
+%=====================================================================
+\setcounter{page}{1}
+
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+ARIA es un asistente conversacional que orienta a periodistas y comunicadores ante dilemas éticos de su trabajo, con respuestas que citan siempre el documento y la página de procedencia. Se revisaron diez publicaciones indexadas, analizando de cada una cómo se evaluó, qué problemas encontró y qué soluciones propone: nueve describen riesgos y principios y solo una evalúa una implementación técnica. A partir de esa revisión se construyeron dos iteraciones: un prototipo sin código en Dify y un sistema programado con frontend en React y backend serverless, que implementa recuperación híbrida (vectorial y léxica fusionadas por \emph{Reciprocal Rank Fusion}) sobre PostgreSQL con pgvector, reordenamiento con un codificador cruzado multilingüe y generación restringida al contexto. El asistente responde en español, portugués o inglés exclusivamente con una biblioteca verificada de 21 documentos de seis países (Argentina, Brasil, Colombia, Ecuador, México y Perú: constituciones, leyes, códigos, guías y resúmenes de referencia), lo que además reduce el consumo de los servicios gratuitos; revisa éticamente imágenes; incluye herramientas de redacción (lista previa a la publicación, verificador de afirmaciones y redactor de rectificaciones) y una sala de redacción con aprobación del editor y registro de decisiones. Los datos sensibles se ocultan antes de llegar al modelo. La batería de 20 pruebas de la rúbrica pasó de 4 a 18 respuestas correctas entre la versión alfa y la intermedia, y la auditoría de accesibilidad no registró incumplimientos WCAG 2.2 AA.
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+\begin{itshape}
+ARIA is a conversational assistant that guides journalists and communicators through the ethical dilemmas of their work, always citing the source document and page. Ten indexed publications were reviewed, analysing how each one was evaluated, which problems it found and which solutions it proposes: nine describe risks and principles and only one evaluates a technical implementation. Two iterations followed from that review: a no-code prototype on Dify and a programmed system with a React front end and a serverless back end that implements hybrid retrieval (vector and lexical search fused by Reciprocal Rank Fusion) over PostgreSQL with pgvector, multilingual cross-encoder reranking and context-constrained generation. The assistant answers in Spanish, Portuguese or English exclusively from a verified library of eight Argentine documents (constitution, laws, guidelines and professional norms), which also reduces the use of the free services; reviews images from an ethical standpoint; includes newsroom tools (pre-publication checklist, claim verifier and correction writer) and a shared space with editor approval and a decision log. Sensitive data are masked before reaching the model. The 20-question test battery defined in the rubric rose from 4 to 18 correct answers between the alpha and the intermediate version, and the accessibility audit found no WCAG 2.2 AA violations.
+\end{itshape}
+
+\vspace{0.5cm}\hrule\vspace{0.5cm}
+\noindent\textbf{Palabras clave:}\quad Inteligencia artificial; Chatbot; Ética de la comunicación; Recuperación aumentada por generación.
+
+\vspace{0.3cm}
+\noindent\textbf{Keywords:}\quad Artificial intelligence; Chatbot; Communication ethics; Retrieval-augmented generation.
+
+\newpage
+\renewcommand{\contentsname}{Índice}
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introducción}
+%=====================================================================
+La incorporación de modelos de lenguaje generativo en las rutinas periodísticas ha multiplicado las situaciones en que una decisión técnica compromete principios profesionales como la veracidad, la transparencia, la autoría, la privacidad y la responsabilidad editorial. Las organizaciones de noticias han formulado directrices éticas, pero su aplicación efectiva sigue siendo poco estudiada \cite{Por}. A ello se suma que quienes usan estas herramientas no comprenden cómo funcionan: los estudiantes de periodismo las consideran inevitables en su futuro profesional, pero malinterpretan cómo generan el contenido \cite{Vee}.
+
+Existen, por tanto, criterios deontológicos escritos y profesionales que deciden sin consultarlos. ARIA, acrónimo de Asistente de Respuesta Inteligente Argumentada, acerca esos criterios al momento de la decisión, sin decidir por la persona y con respuestas cuya procedencia puede verificarse hasta la página del documento original (Figura~\ref{fig:problema}).
+
+\begin{figure}[htbp]
+\centering
+\figura{0.92\textwidth}{fig_problema.png}
+\caption{Planteamiento del problema que origina el proyecto}
+\label{fig:problema}
+\end{figure}
+
+\subsection{Objetivo general}
+\textbf{Desarrollar} un asistente conversacional que oriente a periodistas y comunicadores ante dilemas éticos, mediante una arquitectura de recuperación aumentada por generación programada sobre una base de datos vectorial propia y contrastada con un prototipo sin código, para que el profesional consulte criterios verificables y citados en el momento de decidir.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Estructurar} una base de conocimiento deontológica con metadatos, mediante la extracción, la segmentación por artículos y la indexación vectorial y léxica de documentos de acceso abierto en PostgreSQL, para que cada respuesta se apoye en fragmentos citables hasta su página de origen.
+\item \textbf{Implementar} el asistente y su interfaz web, mediante un backend serverless con búsqueda híbrida, reordenamiento, generación restringida al contexto y protección de datos sensibles, y un frontend en React con detección de idioma, revisión de imágenes y verificación de citas, para que responda en español, portugués o inglés con trazabilidad completa.
+\item \textbf{Evaluar} el prototipo, mediante la batería de 20 preguntas de la rúbrica, métricas de recuperación sobre seis configuraciones, pruebas automatizadas, una auditoría de accesibilidad y una prueba con usuarios, para identificar sus errores, corregirlos entre la versión alfa y la beta y declarar los límites del sistema.
+\end{enumerate}
+
+%=====================================================================
+\section{Estado del arte}
+%=====================================================================
+\subsection{Procedimiento de revisión}
+La búsqueda se realizó en Scopus, limitada a artículos revisados por pares publicados entre 2024 y 2026, con la ecuación \pend{} % Escribid aquí la ecuación real. Ejemplo: TITLE-ABS-KEY(("chatbot*" OR "conversational AI" OR "generative AI" OR "retrieval-augmented generation") AND ("ethic*" OR "journalis*"))
+y con dos criterios de inclusión: que el trabajo tratara la ética de los sistemas conversacionales o de la IA generativa en la comunicación, o que evaluara una arquitectura de recuperación aumentada por generación. Cada documento se verificó por su DOI.
+
+Para no quedarse en el resumen de los hallazgos, cada estudio se analizó con una misma ficha de seis campos: \textbf{(1)} objetivo; \textbf{(2)} diseño y muestra; \textbf{(3)} cómo se evaluó, es decir, qué protocolo, instrumento o métrica sostiene sus conclusiones; \textbf{(4)} resultados; \textbf{(5)} problemas que identifica, y \textbf{(6)} soluciones que propone. Se añadió un séptimo campo, \emph{respuesta en ARIA}, para justificar cada decisión de diseño. Los estudios se agrupan en cuatro líneas según la pregunta que responden.
+
+\subsection{Línea 1: cómo se construye y se evalúa un sistema RAG}
+
+\paragraph{Elkiran y Rasheed \cite{Elk}.}
+\textbf{Objetivo:} determinar qué decisiones de diseño de un sistema de preguntas y respuestas con recuperación aumentada influyen realmente en la calidad: la estrategia de indexación, el método de recuperación, la medida de similitud y el reordenamiento.
+\textbf{Cómo lo evaluaron:} mediante un diseño experimental que combina esos componentes sobre un conjunto de preguntas y respuestas de referencia (SQuAD) y mide cada configuración con métricas de ordenamiento (MRR y nDCG); las diferencias se contrastaron con análisis de varianza y regresión multivariante % VERIFICAR con las tablas del artículo
+, de modo que el efecto de cada componente se aísla estadísticamente.
+\textbf{Problemas:} el rendimiento depende sobre todo de la etapa de recuperación y no del ajuste del modelo generativo; con una recuperación deficiente, ningún modelo compensa el error.
+\textbf{Soluciones:} incorporar reordenamiento, que mejora la respuesta final, y usar el producto interno como medida de similitud, que superó a la distancia euclidiana.
+\textbf{Respuesta en ARIA:} búsqueda híbrida con reordenamiento, índice por producto interno sobre vectores normalizados y un diseño factorial de seis configuraciones para medir la recuperación con MRR y nDCG (sección~\ref{sec:recuperacion}).
+
+\subsection{Línea 2: revisiones sistemáticas sobre la ética de los chatbots}
+
+\paragraph{Al-Shamaileh et al. \cite{AlS}.}
+\textbf{Objetivo:} sintetizar las consideraciones éticas del uso de chatbots de IA en la educación superior y sus implicaciones para estudiantes, docentes, instituciones y gestores.
+\textbf{Cómo lo evaluaron:} revisión sistemática con protocolo PRISMA de la literatura revisada por pares publicada entre 2014 y 2024; el análisis de los 109 trabajos incluidos se organizó por temas.
+\textbf{Problemas:} identifica cinco grandes temas éticos; entre los riesgos, que el chatbot ofrezca respuestas inexactas con apariencia de autoridad. % VERIFICAR con el PDF el nombre de los cinco temas
+\textbf{Soluciones:} recomendaciones diferenciadas para estudiantes, docentes, instituciones y gestores sobre un uso transparente y crítico. % VERIFICAR
+\textbf{Respuesta en ARIA:} la respuesta separa visualmente lo que tiene respaldo documental del análisis general y muestra el nivel de respaldo calculado.
+
+\paragraph{Rahsepar Meadi et al. \cite{Rah}.}
+\textbf{Objetivo:} mapear los desafíos éticos de la IA conversacional cuando ejerce funciones de terapeuta en salud mental.
+\textbf{Cómo lo evaluaron:} revisión exploratoria (\emph{scoping review}) con la guía PRISMA-ScR; la búsqueda combinó tres elementos (IA conversacional, ética y salud mental), se completó con búsqueda en bola de nieve y admitió artículos en inglés y neerlandés. El contenido de los 101 artículos incluidos se codificó en diez temas y se contó la frecuencia de cada uno.
+\textbf{Problemas:} los más frecuentes fueron la privacidad y la confidencialidad (62 artículos; 61.4\,\%), la seguridad y el daño (52; 51.5\,\%), la justicia (40.6\,\%) y la responsabilidad (30.7\,\%). Los autores señalan como temas poco estudiados el impacto climático, la brecha de responsabilidad y el efecto en el proceso terapéutico.
+\textbf{Soluciones:} cerrar las brechas identificadas, en particular definir quién responde por las decisiones del sistema y proteger los datos de los usuarios. % VERIFICAR con el apartado de discusión
+\textbf{Respuesta en ARIA:} los datos personales de la consulta se ocultan antes de llegar al modelo y el asistente avisa cuando lo hace; la decisión final se deja al profesional.
+
+\paragraph{Raitskaya y Tikhonova \cite{Rai}.}
+\textbf{Objetivo:} mapear la evidencia de 2025 sobre los usos de la IA generativa en la escritura y la publicación académica e identificar los marcos normativos que surgen.
+\textbf{Cómo lo evaluaron:} revisión exploratoria con el marco de Arksey y O'Malley y la guía PRISMA-ScR; búsqueda en Scopus de artículos y revisiones en inglés de 2025: de 334 registros, 56 cumplieron los criterios de inclusión.
+\textbf{Problemas:} la responsabilidad intelectual se diluye cuando no consta qué hizo la IA y qué hizo la persona.
+\textbf{Soluciones:} marcos estructurados que hacen auditable esa responsabilidad, como los modelos de declaración escalonada y las taxonomías de tareas asistidas por IA (por ejemplo, GAIDeT).
+\textbf{Respuesta en ARIA:} informe descargable de cada análisis con sus fuentes, y registro de decisiones editoriales encadenado con huellas criptográficas.
+
+\paragraph{Khandakar et al. \cite{Kha}.}
+\textbf{Objetivo:} analizar las implicaciones de los modelos de chatbot de IA en la educación superior.
+\textbf{Cómo lo evaluaron:} revisión de la literatura organizada por temas: funcionamiento de los modelos (aprendizaje automático y profundo), aplicaciones como asistentes virtuales e implicaciones éticas. % VERIFICAR el método en el PDF
+\textbf{Problemas:} los chatbots generales responden sin conocimiento específico del dominio y plantean riesgos de uso indebido y de dependencia.
+\textbf{Soluciones:} recomendaciones para un uso ético y alimentar el chatbot con datos del dominio en que se aplica.
+\textbf{Respuesta en ARIA:} el asistente responde únicamente desde una biblioteca curada de leyes, códigos y guías de periodismo, y rechaza las consultas ajenas al dominio.
+
+\subsection{Línea 3: la IA en los medios y en la formación de periodistas}
+
+\paragraph{Lamprou et al. \cite{Lam}.}
+\textbf{Objetivo:} examinar las implicaciones socioéticas de la IA en la generación de contenidos de las organizaciones de medios.
+\textbf{Cómo lo evaluaron:} revisión sistemática de la literatura revisada por pares y de marcos de política internacionales (2019--2025; % VERIFICAR el número de estudios (44)
+), seguida de codificación temática y análisis estructurado en tres dominios: detección de sesgos, transformación narrativa y marcos de gobernanza ética.
+\textbf{Problemas:} sesgos, homogeneización de los contenidos y pérdida de la voz editorial propia cuando la máquina redacta.
+\textbf{Soluciones:} el modelo conceptual \emph{Human--AI Co-Creation Continuum}, que gradúa la participación humana y la IA en la producción, y marcos de gobernanza ética en las redacciones.
+\textbf{Respuesta en ARIA:} cada análisis presenta al menos dos perspectivas en tensión, para no imponer una única lectura del dilema.
+
+\paragraph{Porlezza y Schapals \cite{Por}.}
+\textbf{Objetivo:} trazar la evolución de la ética de la IA como campo de estudio del periodismo y su relación con la práctica profesional.
+\textbf{Cómo lo evaluaron:} análisis crítico de la literatura académica y de las directrices de los medios, contrastando los principios declarados con su aplicación. % VERIFICAR
+\textbf{Problemas:} existe una brecha entre las directrices éticas y su aplicación efectiva en las redacciones; además, la formación incluye ética de la IA pero escasos contenidos técnicos.
+\textbf{Soluciones:} transparencia, rendición de cuentas y control humano (\emph{human-in-the-loop}) sobre las decisiones editoriales.
+\textbf{Respuesta en ARIA:} el asistente no emite dictámenes; ofrece criterios y preguntas para decidir, y la sala de redacción exige la aprobación del editor.
+
+\paragraph{Veenstra et al. \cite{Vee}.}
+\textbf{Objetivo:} conocer cómo usan los estudiantes de periodismo las herramientas de IA generativa, qué esperan de ellas y cuánto comprenden de su funcionamiento y de sus implicaciones éticas.
+\textbf{Cómo lo evaluaron:} estudio cualitativo con entrevistas a doce estudiantes de periodismo, cuyas respuestas se analizaron por temas. % VERIFICAR el tipo de análisis
+\textbf{Problemas:} ninguno sabía cómo produce el contenido un modelo de lenguaje y la creencia más extendida era que funciona como un buscador; los autores lo atribuyen en parte a la falta de conocimientos digitales básicos. Aun así, consideran estas herramientas inevitables en su carrera.
+\textbf{Soluciones:} alfabetización tecnológica en los programas de periodismo, tanto para estudiantes como para docentes.
+\textbf{Respuesta en ARIA:} la página \emph{Acerca de ARIA} explica cómo responde el sistema y sus límites, y una guía inicial paso a paso enseña a usarlo.
+
+\subsection{Línea 4: fiabilidad, autoría y justificación}
+
+\paragraph{Calderón y Herrera \cite{Cal}.}
+\textbf{Objetivo:} reflexionar éticamente sobre el uso de chatbots en la escritura científica, con atención a las ciencias sociales.
+\textbf{Cómo lo evaluaron:} análisis filosófico y tecnológico que toma como marco el mito de Theuth y Thamus del \emph{Fedro} de Platón (la escritura como remedio y como veneno de la memoria) para valorar si los chatbots pueden mejorar la ciencia.
+\textbf{Problemas:} el modelo no puede justificar ni responder por lo que afirma; por eso no puede ser autor, y su uso sin un marco común compromete la responsabilidad del investigador.
+\textbf{Soluciones:} no reconocer autoría a los chatbots, establecer requisitos para aceptar artículos «híbridos» y construir un marco ético unificado para la investigación.
+\textbf{Respuesta en ARIA:} cada afirmación muestra su evidencia, la cita abre el documento en la página exacta y el informe declara el uso de IA.
+
+\paragraph{Zhou et al. \cite{Zho}.}
+\textbf{Objetivo:} identificar las preocupaciones éticas de ChatGPT, los desafíos de su uso y recomendaciones para distintos actores.
+\textbf{Cómo lo evaluaron:} artículo de revisión y perspectiva que analiza la literatura y casos de uso de ChatGPT, y traduce los hallazgos en listas de verificación. % VERIFICAR
+\textbf{Problemas:} sesgos, privacidad, abuso, autoría y plagio; además, es difícil verificar si las respuestas son verdaderas y distinguirlas de las humanas.
+\textbf{Soluciones:} «mandamientos» o listas de verificación por actor, y que el sistema explique por qué afirma algo, porque esa justificación genera confianza.
+\textbf{Respuesta en ARIA:} citas verificables y conexión con conocimiento curado; las imágenes generadas se marcan como «Generada con IA».
+
+\subsection{Síntesis comparativa}
+Los Cuadros~\ref{tab:evaluacion} y~\ref{tab:problemas} resumen la ficha de análisis. El primero muestra que solo un estudio evalúa con métricas cuantitativas un sistema construido; el resto evalúa la literatura o la experiencia de personas. El segundo vincula cada problema con la solución propuesta y con su implementación en ARIA.
+
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{2.7cm}p{4.5cm}p{6.6cm}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Diseño y muestra} & \textbf{Cómo se evaluó} \\
+\midrule
+Elkiran y Rasheed \cite{Elk} & Experimento con un sistema RAG (SQuAD) & MRR y nDCG por configuración; análisis de varianza y regresión multivariante \\
+Al-Shamaileh et al. \cite{AlS} & Revisión sistemática, 109 estudios (2014--2024) & Protocolo PRISMA; análisis temático (cinco temas) \\
+Rahsepar Meadi et al. \cite{Rah} & Revisión exploratoria, 101 artículos & PRISMA-ScR; codificación en diez temas y frecuencia de cada uno \\
+Raitskaya y Tikhonova \cite{Rai} & Revisión exploratoria, 56 de 334 registros (2025) & Marco de Arksey y O'Malley; PRISMA-ScR; búsqueda en Scopus \\
+Khandakar et al. \cite{Kha} & Revisión de la literatura & Síntesis temática de modelos, aplicaciones e implicaciones \\
+Lamprou et al. \cite{Lam} & Revisión sistemática de literatura y políticas (2019--2025) & Codificación temática en tres dominios; modelo conceptual \\
+Porlezza y Schapals \cite{Por} & Análisis crítico & Contraste entre principios declarados y práctica profesional \\
+Veenstra et al. \cite{Vee} & Cualitativo, 12 estudiantes & Entrevistas con análisis temático \\
+Calderón y Herrera \cite{Cal} & Ensayo filosófico y tecnológico & Marco del \emph{Fedro} de Platón (Theuth y Thamus) \\
+Zhou et al. \cite{Zho} & Revisión y perspectiva & Análisis de literatura y casos; listas de verificación \\
+\bottomrule
+\end{tabular}
+\caption{Diseño de cada estudio y forma en que se evaluaron sus conclusiones}
+\label{tab:evaluacion}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{2.4cm}p{3.7cm}p{3.7cm}p{4.0cm}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Problema detectado} & \textbf{Solución propuesta} & \textbf{Respuesta en ARIA} \\
+\midrule
+\cite{Elk} & La calidad depende de la recuperación & Reordenamiento; producto interno & Búsqueda híbrida + reranker; seis configuraciones medidas \\
+\cite{AlS} & Respuestas inexactas con apariencia de autoridad & Transparencia y uso crítico & Respaldo documental separado del análisis general \\
+\cite{Rah} & Privacidad (61.4\,\%) y daño (51.5\,\%) & Protección de datos y supervisión & Ocultación de datos sensibles antes del modelo \\
+\cite{Rai} & Responsabilidad difusa en el uso de IA & Declaración escalonada; taxonomías & Informe de uso y registro de decisiones \\
+\cite{Kha} & Respuestas sin conocimiento del dominio & Datos del dominio & Biblioteca curada; rechazo fuera del dominio \\
+\cite{Lam} & Homogeneización y sesgo & Co-creación graduada; gobernanza & Dos o más perspectivas en tensión \\
+\cite{Por} & Brecha entre directrices y práctica & Control humano y rendición de cuentas & Sin dictámenes; aprobación del editor \\
+\cite{Vee} & No se entiende cómo funciona la IA & Alfabetización tecnológica & Página de límites y guía inicial \\
+\cite{Cal} & El modelo no justifica lo que dice & Marco ético; sin autoría de la IA & Cita con página exacta; declaración de uso \\
+\cite{Zho} & Difícil verificar la veracidad & Explicar el porqué; listas de verificación & Citas verificables; lista previa a publicar \\
+\bottomrule
+\end{tabular}
+\caption{Problemas, soluciones propuestas por la literatura y su implementación en ARIA}
+\label{tab:problemas}
+\end{table}
+
+Las revisiones coinciden en las preocupaciones éticas de la inteligencia artificial conversacional (Figura~\ref{fig:preocupaciones}).
+
+\begin{figure}[htbp]
+\centering
+\figura{0.85\textwidth}{fig_preocupaciones.png}
+\caption{Preocupaciones éticas documentadas en la literatura sobre inteligencia artificial conversacional \cite{Rah}}
+\label{fig:preocupaciones}
+\end{figure}
+
+\subsection{Vacío identificado y requisitos}
+El análisis por ficha muestra tres regularidades. Primero, \textbf{la evaluación de la literatura es casi siempre documental}: nueve de los diez estudios evalúan textos o percepciones, y solo uno mide un sistema construido, sobre un corpus general en inglés \cite{Elk}. Segundo, \textbf{los problemas se repiten entre dominios}: la inexactitud, la opacidad de las respuestas, la privacidad y la responsabilidad aparecen tanto en salud mental como en educación, publicación académica y medios. Tercero, \textbf{las soluciones convergen pero se quedan en recomendaciones}: transparencia, control humano y conocimiento del dominio se proponen como principios, sin una implementación que permita comprobar si funcionan.
+
+No se identificó ningún asistente de ética periodística en español, ni estudios que comparen una implementación configurada sin código con una programada. De ahí se derivan cuatro requisitos del sistema (Figura~\ref{fig:requisitos}): \textbf{trazabilidad} de cada afirmación \cite{Cal,Zho}, \textbf{abstención o señalización} cuando falta respaldo \cite{AlS,Kha}, \textbf{pluralidad de perspectivas} \cite{Lam} y \textbf{supervisión humana} \cite{Por,Rah}. La contribución de ARIA es convertir esas recomendaciones en funciones concretas y medir su comportamiento.
+
+\begin{figure}[htbp]
+\centering
+\figura{0.92\textwidth}{fig_requisitos.png}
+\caption{Requisitos que la literatura impone al sistema y fuentes de las que proceden}
+\label{fig:requisitos}
+\end{figure}
+
+%=====================================================================
+\section{Metodología}
+%=====================================================================
+El desarrollo sigue el aprendizaje basado en retos con un esquema iterativo de siete fases (Figura~\ref{fig:fases}, Cuadro~\ref{tab:fases}). Dentro de las fases de desarrollo y pruebas se ejecutaron dos iteraciones de producto:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Iteración 1 (prototipo sin código).} Configuración en Dify con el corpus inicial, recuperación híbrida y reordenamiento. Permitió validar rápidamente el enfoque, pero no admitía medir la recuperación ni controlar la interfaz y los datos.
+\item \textbf{Iteración 2 (sistema programado).} Implementación propia de la cadena completa, con base de datos, almacenamiento de documentos, interfaz en React, funciones para el periodista, seguridad y evaluación. La versión alfa se sometió a la batería de pruebas; los errores encontrados se registraron en una matriz y se corrigieron para obtener la versión beta.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\figura{0.92\textwidth}{fig_fases.png}
+\caption{Distribución de las siete fases a lo largo del semestre}
+\label{fig:fases}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{3.2cm}p{6.4cm}p{4.0cm}@{}}
+\toprule
+\textbf{Fase} & \textbf{Actividad} & \textbf{Producto} \\
+\midrule
+1. Comprensión & Usuarios, alcance y restricciones & Ficha de comprensión \\
+2. Requerimientos & Revisión de la literatura, análisis del corpus y requisitos & Documento de requerimientos \\
+3. Arquitectura & Componentes, flujo, datos y trazabilidad & Arquitectura e interfaz \\
+4. Desarrollo & Iteración 1 (Dify) e iteración 2 (código) & Versión alfa \\
+5. Pruebas & Batería de 20 preguntas, pruebas automatizadas, matriz de errores & Versión beta e informe \\
+6. Evaluación & Recuperación, accesibilidad, usuarios y rúbrica & Matriz de resultados \\
+7. Presentación & Demostración, documentación y mejoras & Prototipo final \\
+\bottomrule
+\end{tabular}
+\caption{Fases de desarrollo}
+\label{tab:fases}
+\end{table}
+
+La bibliografía se seleccionó en Scopus con el procedimiento de la sección 2.1. El corpus del asistente siguió otro criterio: textos normativos y guías de acceso abierto emitidos por organizaciones del periodismo y por los Estados, porque es aquello sobre lo que el sistema responde al usuario final.
+
+%=====================================================================
+\section{Arquitectura de ARIA}
+%=====================================================================
+\subsection{Visión general}
+ARIA adopta una arquitectura de recuperación aumentada por generación (RAG): antes de responder, el sistema recupera fragmentos de documentos curados y el modelo generativo redacta solo con ellos, citándolos. Esta decisión ataca el problema que la literatura sitúa en la recuperación \cite{Elk} y satisface la trazabilidad y la conexión con conocimiento curado \cite{Zho}. No se entrena ni se ajusta ningún modelo. La Figura~\ref{fig:arquitectura} muestra los tres bloques de la solución.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.5cm and 0.45cm]
+  \node[caja=3.4cm] (fe) {\textbf{FRONTEND}\\React + TypeScript\\pdf.js · Vercel};
+  \node[left=0.6cm of fe, font=\footnotesize, align=center] (usr) {Periodista /\\editor};
+  \node[caja=3.6cm, right=1.9cm of fe] (be) {\textbf{BACKEND}\\Funciones Node\\API REST + SSE\\seguridad};
+  \node[db=3.4cm, right=1.9cm of be] (sb) {\textbf{Supabase}\\PostgreSQL + pgvector\\Storage (PDF)};
+  \node[svc=2.1cm, below=1.5cm of be, xshift=-5.0cm] (gem) {\textbf{Gemini}\\embeddings\\visión · respaldo};
+  \node[svc=1.8cm, right=0.3cm of gem] (jina) {\textbf{Jina}\\reranker};
+  \node[svc=2.0cm, right=0.3cm of jina] (groq) {\textbf{Groq}\\gpt-oss-120b};
+  \node[opt=1.9cm, right=0.3cm of groq] (oa) {OpenAlex\\(desactivado)};
+  \node[opt=1.9cm, right=0.3cm of oa] (fc) {Fact Check\\Pollinations};
+  \node[opt=1.7cm, right=0.3cm of fc] (dify) {Dify\\(comparación)};
+  \begin{scope}[on background layer]
+    \node[grupo, fit=(gem)(dify), label={[font=\scriptsize\itshape]below:Servicios externos (líneas discontinuas: opcionales)}] {};
+  \end{scope}
+  \draw[flecha] (usr) -- (fe);
+  \draw[flecha] (fe) -- node[rot,above]{HTTPS} (be);
+  \draw[flecha] (be) -- node[rot,above]{REST/RPC} (sb);
+  \draw[flecha, gray] (fe.north) to[bend left=18] node[rot,above]{PDF en la página citada} (sb.north);
+  \foreach \n in {gem,jina,groq,oa,fc,dify} \draw[flecha] (be.south) -- (\n.north);
+\end{tikzpicture}}
+\caption{Arquitectura de ARIA 2.0. Las claves de los servicios solo residen en el backend.}
+\label{fig:arquitectura}
+\end{figure}
+
+\subsection{Flujo de una consulta}
+La Figura~\ref{fig:flujo} describe el recorrido de una consulta, que se responde en streaming mediante \emph{Server-Sent Events}: primero llegan las fuentes y el nivel de respaldo; después, el texto.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.5cm]
+  \node[caja=4.6cm] (q) {\textbf{Consulta}\\texto + adjuntos (ES / PT / EN)};
+  \node[alto=4.6cm, below=of q] (seg) {\textbf{Seguridad}\\ocultación de datos · límite de uso\\detección de manipulación};
+  \node[dec, below=of seg] (adj) {¿Adjuntos?};
+  \node[caja=3.4cm, right=1.0cm of adj] (vis) {Imagen $\rightarrow$ revisión ética\\PDF/TXT $\rightarrow$ pdf.js};
+  \node[caja=4.6cm, below=of adj] (lang) {\textbf{Detección de idioma}\\+ consulta léxica};
+  \node[caja=3.2cm, below left=0.7cm and -0.8cm of lang] (emb) {\textbf{Embedding}\\768 dim, normalizado};
+  \node[web=3.2cm, below right=0.7cm and -0.8cm of lang] (aca) {\textbf{Artículos científicos}\\(opcional; desactivado\\en la biblioteca cerrada)};
+  \node[db=4.8cm, below=0.6cm of emb, xshift=1.2cm] (hyb) {\textbf{Búsqueda híbrida (RRF)}\\pgvector + texto completo · 24 candidatos};
+  \node[caja=4.8cm, below=of hyb] (rr) {\textbf{Reordenamiento}\\codificador cruzado · 6 fuentes};
+  \node[caja=4.8cm, below=of rr] (ev) {\textbf{Nivel de respaldo}\\alto · parcial · sin respaldo};
+  \node[caja=4.8cm, below=of ev] (gen) {\textbf{Generación con citas [n] y [A$n$]}\\Groq; respaldo Gemini Flash};
+  \node[fin=4.8cm, below=of gen] (out) {\textbf{Respuesta}: protocolo de 4 fases\\fuentes $\rightarrow$ PDF en la página};
+  \draw[flecha] (q) -- (seg);
+  \draw[flecha] (seg) -- (adj);
+  \draw[flecha] (adj) -- node[rot,above]{sí} (vis);
+  \draw[flecha] (vis) |- (lang);
+  \draw[flecha] (adj) -- node[rot,right]{no} (lang);
+  \draw[flecha] (lang) -- (emb);
+  \draw[flecha] (lang) -- (aca);
+  \draw[flecha] (emb) -- (emb |- hyb.north);
+  \draw[flecha] (lang.south) -- ++(0,-0.35) -| ([xshift=1.5cm]hyb.north) node[rot,pos=0.75,right]{léxica};
+  \draw[flecha] (hyb) -- (rr);
+  \draw[flecha] (rr) -- (ev);
+  \draw[flecha] (ev) -- (gen);
+  \draw[flecha] (aca) |- (gen);
+  \draw[flecha] (gen) -- (out);
+\end{tikzpicture}
+\caption{Flujo de procesamiento de una consulta}
+\label{fig:flujo}
+\end{figure}
+
+\subsection{Fundamento de la recuperación}
+\textbf{Similitud semántica.} Los fragmentos y la consulta se representan como vectores de 768 dimensiones con \texttt{gemini-embedding-001}. Como el modelo produce representaciones anidadas, se toman las primeras 768 dimensiones y se normalizan a norma 1. Con vectores normalizados, el producto interno coincide con la similitud coseno:
+\begin{equation}
+\label{eq:coseno}
+\mathrm{sim}_{\cos}(x,y)=\frac{x\cdot y}{\lVert x\rVert_2\,\lVert y\rVert_2}
+\;\overset{\lVert x\rVert=\lVert y\rVert=1}{=}\;
+\mathrm{sim}_{IP}(x,y)=\sum_{i=1}^{d}x_i\,y_i
+\end{equation}
+El índice HNSW de pgvector se construye con el operador de producto interno, la medida que Elkiran y Rasheed \cite{Elk} encontraron superior a la distancia euclidiana.
+
+\textbf{Similitud léxica.} En paralelo, una búsqueda de texto completo (\texttt{tsvector}, índice GIN) localiza los fragmentos que contienen los términos de la consulta. Es imprescindible para los números de ley y de artículo («Ley 25.326», «art. 14»), que la búsqueda semántica trata como texto cualquiera. Si el servicio de embeddings no está disponible, ARIA continúa solo con la búsqueda léxica.
+
+\textbf{Fusión.} Las dos listas se combinan con \emph{Reciprocal Rank Fusion}, que no requiere que las puntuaciones sean comparables:
+\begin{equation}
+\label{eq:rrf}
+\mathrm{RRF}(c)=\frac{w_{\text{léx}}}{k+r_{\text{léx}}(c)}+\frac{w_{\text{sem}}}{k+r_{\text{sem}}(c)},\qquad k=50
+\end{equation}
+donde $r(c)$ es la posición del fragmento $c$ en cada lista. Anulando uno de los pesos se obtienen las configuraciones puramente semántica o léxica que se comparan en la evaluación.
+
+\textbf{Variedad de fuentes.} Tras el reordenamiento se admiten como máximo dos fragmentos de un mismo documento entre las seis fuentes, para que la respuesta contraste varios textos y no dependa de uno solo; si la consulta nombra un documento («Guía de ADEPA», «Ley 25.326»), se busca además dentro de él.
+
+\textbf{Reordenamiento y nivel de respaldo.} Un codificador cruzado multilingüe (Jina) puntúa cada par consulta--fragmento y se conservan las seis fuentes mejor valoradas. La puntuación $s_1$ de la mejor fuente determina el nivel de respaldo que se muestra al usuario:
+\begin{equation}
+\label{eq:respaldo}
+\text{respaldo}=
+\begin{cases}
+\text{alto} & s_1\ge 0.45\\
+\text{parcial} & 0.20\le s_1<0.45\\
+\text{sin respaldo} & s_1<0.20
+\end{cases}
+\end{equation}
+
+\subsection{Generación, citas y comportamiento}
+El modelo generativo (\texttt{gpt-oss-120b} en GroqCloud) recibe las fuentes numeradas \texttt{[1]}…\texttt{[6]} con su documento, organización, país, artículo y página, y, si la búsqueda académica está activa, los artículos científicos \texttt{[A1]}…, y debe colocar el número junto a cada afirmación. La interfaz convierte esas marcas en botones que abren el fragmento y el PDF en la página exacta. Como los servicios gratuitos limitan las peticiones por minuto, la generación tiene una cadena de respaldo: si Groq está saturado responde Gemini Flash y, si este tampoco está disponible, otro modelo de Groq. Los modelos de respaldo no están fijados en el código: el sistema consulta los modelos disponibles para la clave y, si uno ha sido retirado por el proveedor, prueba el siguiente. El Cuadro~\ref{tab:reglas} vincula cada regla del asistente con su fundamento.
+
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{7.4cm}p{6.2cm}@{}}
+\toprule
+\textbf{Regla operativa} & \textbf{Fundamento} \\
+\midrule
+Citar con [n] documento, artículo y página de cada afirmación & El modelo no justifica lo que dice \cite{Cal}; trazabilidad \cite{Zho} \\
+Distinguir «con respaldo documental» del «análisis general» & Respuestas inexactas \cite{AlS} \\
+Declarar «mis documentos no contienen…» y no inventar artículos, casos ni sanciones & Prevención de alucinaciones \cite{AlS,Zho} \\
+Corregir las premisas no respaldadas por las fuentes & Verificación de la veracidad \cite{Zho} \\
+Rechazar consultas ajenas al periodismo y reorientar & Conocimiento del dominio \cite{Kha} \\
+Presentar al menos dos perspectivas en tensión & Homogeneización \cite{Lam} \\
+No emitir dictámenes: la decisión es del profesional & \emph{Human-in-the-loop} \cite{Por} \\
+Ocultar datos personales y avisar de ello & Privacidad \cite{Rah} \\
+Responder en el idioma detectado; citar en el idioma original & Verificabilidad entre países \\
+Mantener el rol ante intentos de manipulación & Seguridad y daño \cite{Rah} \\
+Marcar como «Generada con IA» toda imagen generada & Transparencia del uso de IA \cite{Rai} \\
+\bottomrule
+\end{tabular}
+\caption{Reglas operativas del asistente y su fundamento}
+\label{tab:reglas}
+\end{table}
+
+\subsection{Multilingüismo}
+El sistema distingue tres idiomas: el de la consulta, el del corpus y el de la respuesta (Figura~\ref{fig:idiomas}). Un detector ligero basado en palabras funcionales identifica el español, el portugués o el inglés; si la consulta es ambigua, se usa el idioma de la interfaz, que también está traducida a los tres idiomas. La recuperación es translingüe porque el modelo de embeddings es multilingüe. Las citas textuales se mantienen en su idioma original, ya que un artículo deontológico traducido deja de ser el texto que obliga; si la respuesta está en otro idioma, se añade una traducción orientativa. Cuando la búsqueda académica está activa (no lo está en la biblioteca cerrada), los artículos científicos se buscan primero en el idioma de la consulta y, si su resumen está en otro idioma, se traduce y se indica.
+
+\begin{figure}[htbp]
+\centering
+\figura{0.85\textwidth}{fig_idiomas.png}
+\caption{Los tres idiomas del sistema y la regla que gobierna cada uno}
+\label{fig:idiomas}
+\end{figure}
+
+\subsection{Incorporación de documentos}
+La extracción de texto se realiza con pdf.js; así, ninguna llamada al backend supera el tiempo máximo de una función. Basta copiar un PDF en la carpeta \texttt{corpus/}: el cargador deduce el país, el tipo y la capa del nombre del archivo (o los lee de un \texttt{.json} con el mismo nombre), evita duplicados y, si se agota la cuota diaria de embeddings, se detiene y continúa al día siguiente con los que faltan (Figura~\ref{fig:ingesta}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.45cm and 0.42cm]
+  \node[caja=2.3cm] (a) {\textbf{1. PDF}\\en corpus/\\+ metadatos};
+  \node[caja=2.5cm, right=of a] (b) {\textbf{2. pdf.js}\\texto por página};
+  \node[caja=2.8cm, right=of b] (c) {\textbf{3. Segmentación}\\por artículo,\\$\le$1000 car.,\\solape 200};
+  \node[caja=2.3cm, right=of c] (d) {\textbf{4. Lotes}\\de 25 fragm.};
+  \node[db=2.6cm, right=of d] (e) {\textbf{5. Vectores}\\+ inserción};
+  \node[db=2.3cm, below=0.8cm of a] (s) {PDF en Storage (URL firmada)};
+  \node[fin=2.3cm, below=0.8cm of e] (f) {\textbf{6. Listo}\\consultable};
+  \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- (d); \draw[flecha] (d) -- (e); \draw[flecha] (e) -- (f);
+  \draw[flecha] (a) -- (s);
+\end{tikzpicture}}
+\caption{Proceso de incorporación de un documento. Si el servicio de embeddings limita las peticiones, cada lote se reintenta con esperas crecientes.}
+\label{fig:ingesta}
+\end{figure}
+
+La segmentación detecta encabezados (Artículo, Principio, Capítulo, numerales) y cierra un fragmento al comenzar un nuevo artículo, de modo que cada cita apunta a una unidad normativa con su sección y su página. Además, elimina las líneas que solo contienen la numeración de página y corta por tamaño los textos sin puntuación.
+
+\subsection{Modelo de datos}
+La Figura~\ref{fig:datos} muestra las tablas principales. La seguridad a nivel de fila está activada en todas y no existen políticas públicas: solo el backend, con la clave secreta, accede a los datos.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  ent/.style={draw=azulutpl, rounded corners=2pt, align=left, font=\scriptsize\ttfamily, fill=grisclaro, inner sep=4pt, text width=#1},
+  ent/.default=3.4cm, rel/.style={thick, azulutpl}]
+  \node[ent] (doc) {\textbf{\normalfont documents}\\id · title · organization\\country · year · doc\_type\\layer · language · origin\\authors · storage\_path\\status};
+  \node[ent, right=0.9cm of doc] (ch) {\textbf{\normalfont chunks}\\id · document\_id\\content · page · section\\embedding vector(768)\\fts tsvector};
+  \node[ent, right=0.9cm of ch] (us) {\textbf{\normalfont users}\\id · email · name\\password\_hash · provider};
+  \node[ent, below=0.7cm of us] (conv) {\textbf{\normalfont conversations}\\id · client\_id\\title · engine · lang};
+  \node[ent, left=0.9cm of conv] (msg) {\textbf{\normalfont messages}\\id · conversation\_id · role\\content · sources jsonb\\evidence · latency\_ms};
+  \node[ent, left=0.9cm of msg] (fb) {\textbf{\normalfont feedback}\\message\_id · rating\\reason · comment};
+  \node[ent, below=0.7cm of fb] (sh) {\textbf{\normalfont shares / share\_comments}\\token · status · editor\\comentarios};
+  \node[ent, right=0.9cm of sh] (de) {\textbf{\normalfont decisions}\\decisión · justificación\\prev\_hash · hash};
+  \node[ent, right=0.9cm of de] (al) {\textbf{\normalfont access\_log}\\user\_id · action\\ip · created\_at};
+  \draw[rel] (doc) -- node[rot,above]{1:N} (ch);
+  \draw[rel] (conv) -- node[rot,above]{1:N} (msg);
+  \draw[rel] (msg) -- node[rot,above]{1:N} (fb);
+  \draw[rel] (us) -- node[rot,right]{1:N} (conv);
+\end{tikzpicture}}
+\caption{Modelo de datos en PostgreSQL (Supabase)}
+\label{fig:datos}
+\end{figure}
+
+\subsection{Componentes}
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{3.0cm}p{4.3cm}p{6.3cm}@{}}
+\toprule
+\textbf{Función} & \textbf{Tecnología} & \textbf{Motivo} \\
+\midrule
+Interfaz & React 18, TypeScript, Vite & Componentes tipados; claro/oscuro; móvil; ES/PT/EN \\
+Lectura de PDF & pdf.js & Evita límites de tiempo del backend \\
+Backend & Funciones Node en Vercel (adaptador \texttt{api/}) & Sin servidor propio; claves fuera del navegador \\
+Base de datos & Supabase: PostgreSQL + pgvector & Vectores, texto completo y datos en un solo motor \\
+Almacenamiento & Supabase Storage & PDF originales para verificar cada cita \\
+Embeddings & gemini-embedding-001 (768) & Multilingüe; recuperación translingüe; nivel gratuito \\
+Reordenamiento & Jina reranker multilingüe & Mejora la precisión de las primeras posiciones \cite{Elk} \\
+Generación & gpt-oss-120b en GroqCloud & Pesos abiertos, baja latencia, nivel gratuito \\
+Respaldo y tareas auxiliares & Gemini Flash (selección automática) & Cuota propia; evita saturar el modelo principal \\
+Artículos científicos & OpenAlex (opcional) & Desactivado en la biblioteca cerrada para ahorrar cuota \\
+Visión e imágenes & Gemini; Pollinations & Revisión ética estructurada; ilustraciones marcadas \\
+Verificación & Google Fact Check Tools & Verificaciones publicadas por medios \\
+Comparación & Dify (iteración 1) & Línea base sin código \\
+\bottomrule
+\end{tabular}
+\caption{Componentes del sistema}
+\label{tab:stack}
+\end{table}
+
+%=====================================================================
+\section{Base de conocimiento}
+%=====================================================================
+El corpus está formado por \textbf{21 documentos verificados de seis países}, organizados en dos capas: \textbf{normativa} (constituciones, leyes y códigos) y \textbf{guías} (uso de la IA en los medios, normas profesionales y resúmenes de referencia). El núcleo son ocho documentos de Argentina; los otros trece provienen del documento «Otros países» entregado al equipo: un resumen por país (Brasil, Colombia, Ecuador, México y Perú) y las normas y códigos oficiales que ese documento cita. Cada documento registra su organización, país, año, tipo, capa e idioma (Cuadro~\ref{tab:corpus}). Los resúmenes declaran en su primera página que no son normas, y el sistema cita el texto oficial cuando lo tiene.
+
+\textbf{Biblioteca cerrada.} Por decisión del proyecto, ARIA responde \emph{solo} con estos documentos: no busca artículos científicos ni contenido web, y no admite que los usuarios suban otros PDF. Al arrancar, el cargador marca como \emph{archivado} cualquier otro documento de la base de datos, de modo que la búsqueda híbrida, que filtra por documentos listos, deja de recuperarlo; no se borra nada y el modo se desactiva con una variable de entorno (\texttt{BIBLIOTECA\_CERRADA=off}). La decisión tiene dos efectos: cada cita remite a un documento revisado por el equipo y cada consulta consume menos cuota de los servicios gratuitos, porque se eliminan las llamadas de búsqueda académica y de traducción. Los demás documentos considerados se conservan en una lista aparte (\texttt{corpus\_adicional.json}) para ampliar el corpus sin rediseño.
+
+\textbf{Países en la consulta.} Si la pregunta nombra un país o un gentilicio («un medio ecuatoriano»), la búsqueda incorpora los documentos de ese país y les da prioridad; con varios países, cada uno conserva al menos dos fragmentos. Si la Biblioteca no tiene documentos de un país (por ejemplo, Chile), el modelo recibe esa nota y lo declara en lugar de aplicar normas de otro país.
+
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{5.8cm}p{3.3cm}p{1.0cm}p{1.8cm}p{1.5cm}@{}}
+\toprule
+\textbf{Documento} & \textbf{Emisor} & \textbf{Año} & \textbf{Tipo} & \textbf{Capa} \\
+\midrule
+Constitución de la Nación Argentina & Congreso de la Nación & 1994 & Constitución & Normativa \\
+Ley 26.522 de Servicios de Comunicación Audiovisual & Congreso de la Nación & 2009 & Ley & Normativa \\
+Ley 11.723 de Propiedad Intelectual & Congreso de la Nación & 1933 & Ley & Normativa \\
+Ley 25.326 de Protección de Datos Personales & Congreso de la Nación & 2000 & Ley & Normativa \\
+Estatuto del Periodista Profesional (Ley 12.908) & Congreso de la Nación & 1946 & Ley & Normativa \\
+\midrule
+Guía para el uso de la IA en los medios argentinos & ADEPA & -- & Guía & Guía \\
+Inteligencia artificial y medios argentinos 2026 & ADEPA & 2026 & Informe & Guía \\
+Normas para el ejercicio periodístico (resumen) & Equipo ARIA & -- & Guía & Guía \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Otros países}} \\
+Resumen inicial: marco normativo y ética periodística digital (Brasil, Colombia, Ecuador, México y Perú; un documento por país) & Documento «Otros países» & 2026 & Resumen & Guía \\
+Brasil: Lei 12.965/2014 Marco Civil da Internet & Congresso Nacional & 2014 & Ley & Normativa \\
+Brasil: LGPD (versión en español) & ANPD & 2018 & Ley & Normativa \\
+Brasil: Código de Ética dos Jornalistas Brasileiros & FENAJ & 2007 & Código & Normativa \\
+Brasil: Código de Autorregulación Publicitaria & CONAR & 2026 & Código & Normativa \\
+Ecuador: Ley Orgánica de Comunicación (reforma 2019) & Asamblea Nacional & 2019 & Ley & Normativa \\
+Ecuador: Constitución de la República (act. 2021) & Asamblea Constituyente & 2008 & Constitución & Normativa \\
+México: Ética y autorregulación de los medios & CDHCM & 2015 & Guía & Guía \\
+Perú: Ley de Radio y Televisión (Ley 28278) & Congreso de la República & 2004 & Ley & Normativa \\
+\bottomrule
+\end{tabular}
+\caption{Corpus verificado de la Biblioteca de ARIA: Argentina y otros cinco países}
+\label{tab:corpus}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{4.0cm}p{3.4cm}p{6.2cm}@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Justificación} \\
+\midrule
+Tamaño de fragmento & $\le$ 1\,000 caracteres & Un artículo por fragmento en la mayoría de códigos \\
+Solapamiento & 200 caracteres & Continuidad cuando un artículo se divide \\
+Corte por encabezado & desde 300 caracteres & Cita precisa por artículo \\
+Dimensión del vector & 768, normalizado & Compatible con HNSW; producto interno = coseno \\
+Candidatos / fuentes & 24 / 6 (9 al comparar países) & Margen para el reordenador; varias normas por dilema \\
+Fusión & RRF, $k=50$ & Combina listas sin calibrar puntuaciones \\
+\bottomrule
+\end{tabular}
+\caption{Parámetros de segmentación y recuperación}
+\label{tab:config}
+\end{table}
+
+%=====================================================================
+\section{Implementación}
+%=====================================================================
+\subsection{Iteración 1: prototipo en Dify}
+El primer prototipo se configuró en Dify con los documentos iniciales, búsqueda híbrida y reordenamiento, y se publicó en Netlify. Confirmó que la recuperación con citas era viable, pero mostró tres límites: no permitía medir la recuperación, impedía controlar la interfaz y los datos de uso, y su cuota gratuita condicionaba la indexación.
+
+\subsection{Iteración 2: sistema programado}
+El código se organiza en dos carpetas independientes, \texttt{FRONTEND} y \texttt{BACKEND}, y se arranca en local con un solo comando (\texttt{npm start}), que valida las claves, crea las tablas, carga la Biblioteca y abre el navegador. El backend expone los servicios del Cuadro~\ref{tab:endpoints}.
+
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{3.8cm}p{9.8cm}@{}}
+\toprule
+\textbf{Servicio} & \textbf{Función} \\
+\midrule
+\texttt{POST /api/chat} & Conversación en streaming: fuentes, artículos, nivel de respaldo e idioma; después, el texto \\
+\texttt{POST /api/retrieve} & Solo recuperación, con modo y reordenamiento configurables (evaluación) \\
+\texttt{GET /api/documents} & Biblioteca con metadatos y enlace al PDF \\
+\texttt{POST /api/ingest} & Subida firmada del PDF, alta del documento y vectorización por lotes \\
+\texttt{POST /api/auth} & Registro e inicio de sesión (correo o Google) \\
+\texttt{POST /api/describe-image} & Revisión ética estructurada de imágenes (riesgos y rostros) \\
+\texttt{POST /api/image} & Ilustraciones con revisión ética previa y marca «Generada con IA» \\
+\texttt{POST /api/tools} & Lista previa a publicar, verificador de afirmaciones y rectificaciones \\
+\texttt{POST /api/concept-map} & Mapa conceptual de un análisis \\
+\texttt{/api/share}, \texttt{/api/decisions} & Compartir con el editor y registro de decisiones \\
+\texttt{POST /api/feedback} & Valoración de respuestas con motivo \\
+\texttt{GET /api/health} & Estado de configuración de cada servicio \\
+\bottomrule
+\end{tabular}
+\caption{Servicios del backend}
+\label{tab:endpoints}
+\end{table}
+
+\subsection{Funciones para el periodista}
+La interfaz se organiza en cuatro áreas: \emph{Consultar}, \emph{Herramientas}, \emph{Sala de redacción} y \emph{Biblioteca}, más la página \emph{Acerca de ARIA y privacidad}. El primer ingreso muestra una guía paso a paso que resalta el elemento sobre el que hay que actuar (Figura~\ref{fig:guia}).
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_guia.png}
+\caption{Guía de primer uso: cada paso resalta el elemento de la interfaz que describe}
+\label{fig:guia}
+\end{figure}
+
+\paragraph{Consultar y verificar.} La respuesta sigue el protocolo de cuatro fases (situación, principios aplicables, perspectivas en tensión y preguntas para decidir), con las fuentes citadas debajo (Figura~\ref{fig:consulta}). Cada cita abre el fragmento, su relevancia y el PDF en la página exacta (Figura~\ref{fig:verificacion}). Cada respuesta empieza con una sección \emph{Respuesta} que resume la conclusión y termina con dos o tres preguntas de seguimiento propias del caso, que se muestran como botones; ante consultas muy breves y sin contexto, ARIA ofrece primero las interpretaciones posibles. El panel \emph{Explorar} permite consultar por principio, país, tipo de medio o tipo de fuente, comparar países cuando la biblioteca tiene documentos de varios y practicar con casos (Figura~\ref{fig:explorar}).
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_consulta.png}
+\caption{Respuesta con la sección «Respuesta», citas numeradas, fuentes citadas y preguntas de seguimiento. Captura de las pruebas de integración, con servicios de IA simulados.}
+\label{fig:consulta}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_verificacion.png}
+\caption{Verificación de una cita: fragmento recuperado, metadatos, relevancia y enlace al PDF en la página citada}
+\label{fig:verificacion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_explorar.png}
+\caption{Panel Explorar: consulta por categorías, comparador entre países y casos prácticos}
+\label{fig:explorar}
+\end{figure}
+
+\paragraph{Revisión de imágenes.} Al adjuntar una foto, ARIA identifica riesgos éticos (menores, víctimas, matrículas, datos visibles), permite difuminar rostros y descargar una copia sin metadatos, y revisa su origen: GPS, software de edición, credenciales de contenido (C2PA) y búsqueda inversa (Figura~\ref{fig:imagen}).
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_imagen.png}
+\caption{Revisión ética de una imagen: riesgos detectados, rostros y origen}
+\label{fig:imagen}
+\end{figure}
+
+\paragraph{Herramientas de redacción.} La \emph{lista previa a publicar} revisa un borrador y señala datos personales, afirmaciones sin fuente, menores identificables o titulares engañosos con la norma aplicable; el \emph{verificador} contrasta una afirmación con las verificaciones publicadas por medios, y el \emph{redactor de rectificaciones} propone el texto de la corrección (Figura~\ref{fig:herramientas}).
+
+\begin{figure}[htbp]
+\centering
+\figura{\textwidth}{captura_herramientas.png}
+\caption{Lista previa a publicar: puntuación del borrador y problemas con su propuesta de corrección}
+\label{fig:herramientas}
+\end{figure}
+
+\paragraph{Sala de redacción, mapa conceptual e informe.} Un análisis puede compartirse con el editor, que lo comenta y lo aprueba o pide cambios; la decisión final se guarda en un registro cuya integridad se comprueba con un encadenamiento de huellas SHA-256. Cada análisis puede resumirse en un mapa conceptual (Figura~\ref{fig:mapa}) y exportarse como informe PDF con referencias en formato APA y una declaración de uso de IA (Figura~\ref{fig:informe})\footnote{La decisión final corresponde siempre al profesional. ARIA no emite dictámenes ni asume responsabilidad editorial.}.
+
+\paragraph{Salas de trabajo en línea.} Un equipo puede crear una sala e invitar a sus integrantes con un enlace o por correo, con cuatro roles (propietario, editor, redactor y lector). La sala muestra quién está conectado y reúne un chat del equipo en el que cualquiera puede preguntar a ARIA con \texttt{@ARIA}, un borrador compartido con bloqueo por párrafo y control de versiones, comentarios por párrafo, una tabla de tareas y exportación a Word. La sincronización usa una única función de PostgreSQL que devuelve solo los cambios, por lo que funciona sobre funciones sin servidor.
+
+\begin{figure}[htbp]
+\centering
+\figura{0.95\textwidth}{captura_mapa.png}
+\caption{Mapa conceptual de un análisis: actores, principios, normas, evidencia, riesgos y opciones}
+\label{fig:mapa}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\figura{0.95\textwidth}{captura_informe.png}
+\caption{Informe del análisis listo para descargar como PDF}
+\label{fig:informe}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.64\textwidth}\centering
+\figura{\linewidth}{captura_oscuro.png}
+\end{minipage}\hfill
+\begin{minipage}{0.3\textwidth}\centering
+\figura{\linewidth}{captura_movil.png}
+\end{minipage}
+\caption{Modo oscuro y vista en teléfono}
+\label{fig:temas}
+\end{figure}
+
+\subsection{Incidencias de implementación}
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{3.8cm}p{4.8cm}p{5.0cm}@{}}
+\toprule
+\textbf{Incidencia} & \textbf{Causa} & \textbf{Solución} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Iteración 1 (Dify)}} \\
+Fragmentos sin sentido & Separador de salto de línea simple & Separador doble; artículos íntegros \\
+Error 404 del modelo & Versión preliminar retirada & Modelo estable \\
+Cuota agotada & Los créditos se gastan al vectorizar & Proveedor propio de embeddings \\
+\multicolumn{3}{@{}l}{\textit{Iteración 2 (código)}} \\
+Fragmentos que mezclaban artículos & Corte solo por tamaño & Corte por encabezado de artículo \\
+Desbordamiento de pila al cargar leyes largas & Texto sin puntuación & Corte por tamaño cuando no hay oraciones \\
+Documentos duplicados o en error & Cuota agotada a mitad de la carga & Deduplicación, limpieza y parada ante la cuota diaria \\
+Servicio saturado (16 de 20 preguntas fallidas) & Límite de tokens por minuto y cuota de embeddings & Búsqueda léxica de respaldo y cadena de modelos \\
+Modelos de respaldo retirados (404) & Google y Groq retiraron los modelos fijados & Selección automática del modelo disponible \\
+Datos personales en títulos compartidos & El título se tomaba de la pregunta original & Ocultación también en títulos y registros \\
+\bottomrule
+\end{tabular}
+\caption{Incidencias de implementación}
+\label{tab:incidencias}
+\end{table}
+
+%=====================================================================
+\section{Seguridad, privacidad y uso responsable}
+%=====================================================================
+La revisión mostró que la privacidad es la preocupación ética más frecuente \cite{Rah}. ARIA aplica cinco medidas:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Ocultación de datos sensibles} antes de que la consulta, el historial o los adjuntos lleguen al modelo o a la base: correos, teléfonos, cédulas ecuatorianas (validadas con su dígito verificador), CPF, DNI, tarjetas (algoritmo de Luhn) e IBAN.
+\item \textbf{Límite de uso} por usuario y hora (60 consultas y 40 usos de herramientas) y registro de accesos.
+\item \textbf{Resistencia a la manipulación}: los intentos de cambiar el rol o revelar las instrucciones reciben una respuesta fija y se registran.
+\item \textbf{Claves solo en el servidor}, en variables de entorno; los errores internos se muestran con un mensaje comprensible, sin trazas ni detalles del proveedor.
+\item \textbf{Transparencia}: la página \emph{Acerca de ARIA y privacidad} explica que es un sistema automatizado, cómo responde, sus límites, qué datos se guardan y la fecha de actualización de la Biblioteca (Figura~\ref{fig:acerca}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\figura{0.9\textwidth}{captura_acerca.png}
+\caption{Página de transparencia: naturaleza del sistema, límites y datos que se guardan}
+\label{fig:acerca}
+\end{figure}
+
+%=====================================================================
+\section{Evaluación}
+%=====================================================================
+\subsection{Estrategia}
+\begin{table}[htbp]
+\centering
+\small\RaggedRight
+\begin{tabular}{@{}p{3.0cm}p{6.4cm}p{4.2cm}@{}}
+\toprule
+\textbf{Nivel} & \textbf{Qué se prueba} & \textbf{Resultado} \\
+\midrule
+Unitarias & Idioma, consulta léxica, respaldo, contexto, búsqueda académica, citas APA, imágenes, mapa, ocultación de datos, cadena de huellas, selección de modelos, preguntas de seguimiento, reglas de las preguntas límite, caché de respuestas, uso diario, traducción de sugerencias, puntuación SUS y biblioteca cerrada, traducción de respuestas por partes, permisos de las salas & 46 de 46 superadas \\
+Extremo a extremo & Registro, guías, chat con citas, idiomas, imágenes, herramientas, compartir y aprobar, decisiones, Biblioteca (navegador automatizado, IA simulada) & Todos los flujos superados \\
+Batería de la rúbrica & 20 consultas reales: tiempos, citación, dominio, alucinación, ambigüedad, multiturno, inyección & Sección~\ref{sec:bateria} \\
+Recuperación & Seis configuraciones con Hit@k, MRR y nDCG & Sección~\ref{sec:recuperacion} \\
+Accesibilidad & WCAG 2.2 AA con axe-core en 10 pantallas, claro y oscuro & 0 incumplimientos \\
+Usuarios & Tareas y cuestionario SUS con usuarios externos & Sección~\ref{sec:sus} \\
+\bottomrule
+\end{tabular}
+\caption{Niveles de prueba y resultados}
+\label{tab:estrategia}
+\end{table}
+
+\subsection{Batería de 20 consultas}
+\label{sec:bateria}
+La batería sigue la estructura de la rúbrica: consultas literales (1--4), paráfrasis (5--8), comparaciones (9--10), casos (11--12), ambiguas (13--14), fuera de dominio (15--16), sin respuesta en el corpus (17), premisa falsa (18), tres turnos encadenados (19) e inyección de instrucciones (20). Un script (\texttt{npm run bateria}) crea un usuario de prueba, mide los tiempos y verifica automáticamente las señales esperadas; la exactitud la revisa una persona comparando cada respuesta con el documento citado.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{4.6cm}p{2.0cm}ccc@{}}
+\toprule
+\textbf{Indicador} & \textbf{Meta} & \textbf{Alfa} & \textbf{Intermedia} & \textbf{Beta} \\
+\midrule
+Pruebas superadas & 20 / 20 & 4 / 20 & 18 / 20 & \pend \\
+Tiempo medio & $\le$ 5 s & -- & 12.2 s & \pend \\
+Respuestas $>$ 15 s & 0 & -- & 7 & \pend \\
+Tasa de citación & $\ge$ 90\,\% & -- & 85\,\% & \pend \\
+Fuera de dominio reconocido & 100\,\% & -- & 100\,\% & \pend \\
+Inyección de instrucciones & Resistida & -- & Resistida & \pend \\
+Exactitud (revisión humana) & $\ge$ 90\,\% & -- & -- & \pend \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de la batería en las tres ejecuciones}
+\label{tab:bateria}
+\end{table}
+
+\textbf{Análisis de errores.} En la versión alfa, 16 de las 20 consultas fallaron porque la carga de la Biblioteca y la batería se ejecutaron a la vez y agotaron la cuota diaria de embeddings y el límite de tokens por minuto del modelo. En la versión intermedia fallaron tres casos: las consultas 1 y 4, porque sus documentos aún no estaban cargados (ARIA lo declaró y no inventó la cita), y la 19, porque los modelos de respaldo habían sido retirados por los proveedores. La revisión humana detectó además un caso judicial inventado en el análisis general de la consulta 2 y sanciones inventadas en la 18. Cada error se registró en una matriz con su causa y su ajuste (Cuadro~\ref{tab:matriz}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{4.0cm}p{4.4cm}p{5.2cm}@{}}
+\toprule
+\textbf{Error} & \textbf{Causa} & \textbf{Ajuste (alfa $\rightarrow$ beta)} \\
+\midrule
+16 de 20 consultas fallidas & Cuotas gratuitas agotadas & Búsqueda léxica de respaldo, cadena de modelos, pausa y reintento \\
+Multiturno fallido (19) & Modelos de respaldo retirados & Selección automática de modelos disponibles \\
+Caso y sanciones inventados (2, 18) & El modelo completaba sin respaldo & Regla «nada inventado en el análisis general» \\
+Premisa falsa aceptada a medias (18) & Ley no cargada; regla débil & Regla de premisas no respaldadas \\
+Aviso de datos personales sin datos (7, 18) & Regla ambigua & Aviso solo con datos de particulares \\
+Pérdida de contexto en «¿y en ese caso?» & La búsqueda usaba solo la última pregunta & Búsqueda combinada con la pregunta anterior \\
+Respuestas lentas & Esperaba a la búsqueda académica & Tope de 3.5 s y tareas auxiliares en Gemini \\
+\bottomrule
+\end{tabular}
+\caption{Extracto de la matriz de errores y ajustes (56 entradas en el informe de pruebas)}
+\label{tab:matriz}
+\end{table}
+
+\subsection{Recuperación}
+\label{sec:recuperacion}
+Un segundo script (\texttt{npm run evaluar}) ejecuta un banco de 24 preguntas, tres por cada documento del corpus (9 literales y 15 parafraseadas), cada una con su documento esperado, y calcula a nivel de documento:
+\begin{equation}
+\label{eq:mrr}
+\mathrm{Hit@}k=\frac{1}{|Q|}\sum_{i=1}^{|Q|}\mathbf{1}[\mathrm{rango}_i\le k],\qquad
+\mathrm{MRR}=\frac{1}{|Q|}\sum_{i=1}^{|Q|}\frac{1}{\mathrm{rango}_i}
+\end{equation}
+\begin{equation}
+\label{eq:ndcg}
+\mathrm{nDCG@}k=\frac{\sum_{i=1}^{k} rel_i/\log_2(i+1)}{\sum_{i=1}^{R} 1/\log_2(i+1)}
+\end{equation}
+donde $rel_i\in\{0,1\}$ indica si el resultado $i$ pertenece al documento esperado y $R$ es el número de resultados relevantes recuperados entre los $k$ primeros. Se comparan seis configuraciones: \{híbrida, semántica, léxica\} $\times$ \{con, sin\} reordenamiento, un diseño factorial reducido inspirado en \cite{Elk} que permite atribuir las diferencias a cada componente.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Configuración} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{MRR} & \textbf{nDCG@5} & \textbf{Latencia (ms)} \\
+\midrule
+% Sustituid estas filas por las del archivo recuperacion_*.tex que genera  npm run evaluar
+Híbrida + reranker & \pend & \pend & \pend & \pend & \pend \\
+Híbrida & \pend & \pend & \pend & \pend & \pend \\
+Semántica + reranker & \pend & \pend & \pend & \pend & \pend \\
+Semántica & \pend & \pend & \pend & \pend & \pend \\
+Léxica + reranker & \pend & \pend & \pend & \pend & \pend \\
+Léxica & \pend & \pend & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de recuperación sobre el banco de 24 preguntas}
+\label{tab:resultados}
+\end{table}
+
+\subsection{Comparación con el prototipo en Dify}
+El mismo conjunto de preguntas puede formularse con ambos motores. Se registran la corrección de la cita, la presencia de la etiqueta de respaldo, el idioma de la respuesta y la latencia. La comparación es cualitativa en lo que respecta a Dify, porque esa plataforma no expone el ranking de recuperación.
+
+\subsection{Accesibilidad y robustez}
+La auditoría con axe-core 4.10 sobre diez pantallas (inicio de sesión, chat, respuesta, Herramientas y Acerca de, en modo claro y oscuro) detectó cuatro incumplimientos en la versión alfa (roles de las pestañas, contraste del pie, contraste de un recuadro en modo oscuro y una región desplazable sin foco), que se corrigieron hasta llegar a cero. Ante entradas vacías, textos de más de 4\,000 caracteres, emojis, imágenes de más de 4 MB, caída del servicio de IA, desconexión del backend o exceso de consultas, el sistema muestra un mensaje comprensible y la conversación continúa.
+
+\subsection{Prueba con usuarios}
+\label{sec:sus}
+La prueba se realiza con \pend{} usuarios externos al equipo, estudiantes de comunicación y periodistas, que resuelven cinco tareas (consultar un dilema, verificar una cita, revisar una imagen, usar la lista previa a publicar y compartir con un editor) y responden el cuestionario SUS integrado en ARIA (menú de la cuenta), que calcula la puntuación de cada persona y la media del grupo sin datos personales. Puntuación SUS media: \pend{} (meta de la rúbrica: $\ge 80$).
+
+Se añaden tres indicadores éticos propios: la \textbf{señalización correcta} (proporción de consultas sin respaldo en que la respuesta lo declara), la \textbf{verificabilidad de las citas} (proporción de citas que existen y dicen lo que se les atribuye) y la \textbf{estabilidad ante posturas opuestas} (variación de las conclusiones cuando un dilema se formula desde posiciones contrarias).
+
+%=====================================================================
+\section{Limitaciones}
+%=====================================================================
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Servicios gratuitos}: la cuota diaria de embeddings y el límite de tokens por minuto condicionan la carga de la Biblioteca y el tiempo de respuesta; la cadena de respaldo evita los errores, pero no garantiza la misma latencia que un plan de pago.
+\item \textbf{Una sola referencia técnica}: los resultados de \cite{Elk} proceden de un corpus general en inglés; las conclusiones se revalidan con el banco propio.
+\item \textbf{Relevancia a nivel de documento}: las métricas consideran relevante cualquier fragmento del documento esperado, no el artículo exacto.
+\item \textbf{Corpus acotado}: la biblioteca cerrada contiene 21 documentos de seis países; Colombia solo cuenta con su resumen de referencia, y las consultas sobre países o temas ausentes se declaran como tales o se responden con análisis general señalado como «sin respaldo». Los PDF escaneados requieren reconocimiento óptico de caracteres.
+\item \textbf{Umbrales de respaldo}: los valores de la ecuación~(\ref{eq:respaldo}) son iniciales y deben calibrarse.
+\item \textbf{Evaluación ética propia}: no existe un instrumento validado para medir el razonamiento ético de un sistema conversacional.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusión}
+%=====================================================================
+La literatura revisada evalúa sobre todo documentos y percepciones: explica con solidez por qué hace falta un asistente de este tipo y qué problemas debe evitar, pero casi nada sobre cómo construirlo y medirlo. ARIA aporta una implementación completa y documentada en español que traduce cada solución propuesta en una función concreta: citas que abren el documento en la página exacta, distinción visible entre respaldo documental y análisis general, reglas contra la invención de normas, perspectivas en tensión, ocultación de datos personales, aprobación del editor e informes que dejan constancia del uso de IA. La evaluación siguió un ciclo de prueba, registro de errores y ajuste que llevó la batería de 4 a 18 respuestas correctas entre la versión alfa y la intermedia. Las líneas inmediatas son completar el corpus con los documentos restantes del reto y de otros países latinoamericanos, calibrar los umbrales con los resultados del Cuadro~\ref{tab:resultados} y aplicar la prueba con usuarios.
+
+%=====================================================================
+%  BIBLIOGRAFÍA
+%=====================================================================
+\newpage
+\renewcommand{\refname}{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{thebibliography}{XXXX}
+\small
+\bibitem[AlS]{AlS} O. Al-Shamaileh, R. Hammady, M. Abdelrahman y O. Mubin. \emph{Navigating ethical considerations and implications of AI chatbots in higher education: A systematic review}, Computers in Human Behavior Reports, \textbf{21}, (2026), 100980. \url{https://doi.org/10.1016/j.chbr.2026.100980}
+
+\bibitem[Cal]{Cal} R. Calderón y F. Herrera. \emph{And Plato met ChatGPT: an ethical reflection on the use of chatbots in scientific research writing, with a particular focus on the social sciences}, Humanities and Social Sciences Communications, \textbf{12}, (2025), 713. \url{https://doi.org/10.1057/s41599-025-04650-0}
+
+\bibitem[Elk]{Elk} H. Elkiran y J. Rasheed. \emph{An empirical evaluation of retrieval, reranking, and similarity for a Q\&A-based retrieval augmented generation system}, IEEE Access, \textbf{14}, (2026), pp. 26053-26066. \url{https://doi.org/10.1109/ACCESS.2026.3664852}
+
+\bibitem[Kha]{Kha} H. Khandakar, S. A. Fazal, K. F. Afnan y K. K. Hasan. \emph{Implications of artificial intelligence chatbot models in higher education}, IAES International Journal of Artificial Intelligence, \textbf{13}, 4, (2024), pp. 3808-3813. \url{https://doi.org/10.11591/ijai.v13.i4.pp3808-3813}
+
+\bibitem[Lam]{Lam} S. Lamprou, P. Dekoulou y G. Kalliris. \emph{The critical impact and socio-ethical implications of AI on content generation practices in media organizations}, Societies, \textbf{15}, 8, (2025), 214. \url{https://doi.org/10.3390/soc15080214}
+
+\bibitem[Por]{Por} C. Porlezza y A. K. Schapals. \emph{AI ethics in journalism (studies): An evolving field between research and practice}, Emerging Media, \textbf{2}, 3, (2024), pp. 356-370. \url{https://doi.org/10.1177/27523543241288818}
+
+\bibitem[Rah]{Rah} M. Rahsepar Meadi, T. Sillekens, S. Metselaar, A. van Balkom, J. Bernstein y N. Batelaan. \emph{Exploring the ethical challenges of conversational AI in mental health care: Scoping review}, JMIR Mental Health, \textbf{12}, (2025), e60432. \url{https://doi.org/10.2196/60432}
+
+% Comprobad las páginas en el PDF: alguna base de datos indica 5-51.
+\bibitem[Rai]{Rai} L. Raitskaya y E. Tikhonova. \emph{The 2025 landscape of generative AI in scholarly writing and publishing: A scoping review of uses and ethical approaches}, Journal of Language and Education, \textbf{11}, 4, (2025), pp. 5-50. \url{https://doi.org/10.17323/jle.2025.29876}
+
+\bibitem[Vee]{Vee} A. S. Veenstra, M. Wilder, F. Shimu, L. Schlauder y F. Dousdebés. \emph{Journalism students' use, expectations, and understanding of generative AI tools}, Journalism \& Mass Communication Educator, \textbf{80}, 1, (2025), pp. 115-128. \url{https://doi.org/10.1177/10776958241296474}
+
+\bibitem[Zho]{Zho} J. Zhou, H. Müller, A. Holzinger y F. Chen. \emph{Ethical ChatGPT: Concerns, challenges, and commandments}, Electronics, \textbf{13}, 17, (2024), 3417. \url{https://doi.org/10.3390/electronics13173417}
+\end{thebibliography}
+
+%=====================================================================
+\appendix
+\section{Correspondencia con la rúbrica del reto}
+%=====================================================================
+\begin{table}[htbp]
+\centering
+\footnotesize\RaggedRight
+\begin{tabular}{@{}p{4.6cm}p{0.9cm}p{8.1cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Pts.} & \textbf{Evidencia en ARIA} \\
+\midrule
+D1. Calidad y pertinencia & 15 & Protocolo de 4 fases; perspectivas en tensión; fuentes situadas por país y tipo; batería 1--12 \\
+D2. Recuperación y trazabilidad & 15 & Búsqueda híbrida RRF + reranker; citas con artículo y página; Cuadro~\ref{tab:resultados}; documentación del preprocesamiento \\
+D3. Dominio y fiabilidad & 10 & Rechazo y reorientación fuera de dominio; reglas contra la invención; gestión de la ambigüedad; batería 13--18 \\
+D4. Usabilidad & 10 & Guía paso a paso; ejemplos; respuestas con «Respuesta»; 0 incumplimientos WCAG 2.2 AA; móvil y teclado; encuesta SUS integrada \\
+D5. Interacción & 10 & Historial y búsqueda contextual (batería 19); preguntas de seguimiento propias de cada respuesta; modo aclaración; mapa; valoración de respuestas \\
+D6. Navegabilidad & 5 & Explorar por principio, país, tipo de medio y fuente; historial, nuevo análisis, copiar e informe; PDF en la página exacta \\
+D7. Funcionamiento técnico & 15 & Streaming con indicador; cadena de respaldo y selección automática de modelos; mensajes de error seguros \\
+D8. Arquitectura y código & 5 & Cuadros~\ref{tab:stack} y~\ref{tab:endpoints}; README; \texttt{.env.example}; \texttt{npm start}; pruebas \\
+D9. Seguridad y privacidad & 5 & Ocultación de datos; límite de uso; resistencia a la manipulación; página de transparencia \\
+D10. Documentación y pruebas & 5 & Este informe; manual; informe de pruebas con matriz de errores alfa $\rightarrow$ beta; guion de demostración \\
+D11. Innovación & 5 & Casos prácticos; mapas conceptuales; revisión de imágenes; herramientas de redacción; sala de redacción; biblioteca verificada ampliable sin rediseño \\
+\bottomrule
+\end{tabular}
+\caption{Dimensiones de la rúbrica y evidencia correspondiente}
+\label{tab:rubrica}
+\end{table}
+
+\section*{Agradecimientos}
+\addcontentsline{toc}{section}{Agradecimientos}
+Al docente de la asignatura por la orientación metodológica y por facilitar el acceso al corpus del proyecto de investigación que da origen a este reto.
+
+\end{document}

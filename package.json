@@ -1,0 +1,26 @@
+{
+  "name": "aria",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ARIA · lanza BACKEND y FRONTEND juntos y carga el corpus",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "check": "node scripts/start.mjs --check",
+    "setup": "npm install && npm --prefix FRONTEND install && node scripts/setup.mjs",
+    "dev": "concurrently -n BACKEND,FRONTEND -c blue,magenta \"npm --prefix BACKEND run dev\" \"npm --prefix FRONTEND run dev\"",
+    "seed": "node scripts/seed.mjs",
+    "biblioteca": "node scripts/biblioteca.mjs",
+    "db:setup": "node scripts/db-setup.mjs",
+    "test": "npm --prefix BACKEND test",
+    "build": "npm --prefix FRONTEND run build",
+    "media": "node scripts/download-media.mjs",
+    "demo:foto": "node scripts/demo-foto.mjs",
+    "reset": "node scripts/reset.mjs",
+    "bateria": "node scripts/bateria.mjs",
+    "evaluar": "node scripts/evaluar-recuperacion.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "pg": "8.13.1"
+  }
+}

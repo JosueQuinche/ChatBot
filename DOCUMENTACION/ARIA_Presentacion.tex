@@ -1,0 +1,320 @@
+%=====================================================================
+%  ARIA - Presentación para la defensa (Beamer, 16:9)
+%  Compilar: pdflatex ARIA_Presentacion.tex
+%  Usa UTPL.png y figuras/fig_preocupaciones.png, fig_fases.png
+%=====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\graphicspath{{figuras/}{./}}
+
+\definecolor{azulutpl}{RGB}{0,82,155}
+\definecolor{linkrojo}{RGB}{170,0,0}
+\definecolor{citeverde}{RGB}{0,110,60}
+\definecolor{grisclaro}{RGB}{240,243,247}
+\definecolor{ambar}{RGB}{196,120,0}
+
+\usetheme{default}
+\setbeamercolor{frametitle}{fg=white,bg=azulutpl}
+\setbeamercolor{title}{fg=azulutpl}
+\setbeamercolor{structure}{fg=azulutpl}
+\setbeamercolor{block title}{fg=white,bg=azulutpl}
+\setbeamercolor{block body}{bg=grisclaro}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em]{frametitle}%
+  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{gray}ARIA · UTPL \quad \insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{1ex}}
+\setbeamertemplate{itemize items}[circle]
+
+\tikzset{
+  caja/.style={draw=azulutpl, fill=grisclaro, rounded corners=3pt, thick,
+               align=center, font=\scriptsize, minimum height=0.8cm, text width=#1},
+  caja/.default=2.6cm,
+  dec/.style={draw=azulutpl, fill=white, thick, diamond, aspect=2.2, align=center, font=\scriptsize, inner sep=1pt},
+  web/.style={caja=#1, draw=ambar, fill=ambar!10}, web/.default=2.6cm,
+  fin/.style={caja=#1, draw=citeverde, fill=citeverde!10}, fin/.default=2.6cm,
+  alto/.style={caja=#1, draw=linkrojo, fill=linkrojo!8}, alto/.default=2.6cm,
+  flecha/.style={-{Stealth[length=2mm]}, thick, azulutpl},
+  rot/.style={font=\tiny\itshape, fill=white, inner sep=1pt, align=center}
+}
+
+\title{ARIA}
+\subtitle{Asistente de Respuesta Inteligente Argumentada\\[2pt]\small Chatbot RAG para dilemas éticos en periodismo}
+\author{Josue Quinche \and Jean Iñiguez}
+\institute{Universidad Técnica Particular de Loja\\Introducción a la Inteligencia Artificial · Docente: Luis Rodrigo Barba Guamán}
+\date{octubre 2026 -- enero 2027}
+
+\begin{document}
+
+%---------------------------------------------------------------------
+\begin{frame}[plain]
+\begin{columns}[c]
+\column{0.68\textwidth}
+\titlepage
+\column{0.28\textwidth}
+\centering\includegraphics[width=0.9\linewidth]{UTPL.png}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{1. El problema}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{block}{Hay normas\ldots}
+Las redacciones ya tienen códigos y guías éticas sobre IA, pero casi no se aplican {\scriptsize(Porlezza y Schapals, 2024)}.
+\end{block}
+\vspace{4pt}
+\begin{block}{\ldots y usuarios que no entienden la IA}
+Ningún estudiante de periodismo entrevistado sabía cómo genera texto un LLM; creían que era ``como Google'' {\scriptsize(Veenstra et al., 2025)}.
+\end{block}
+\column{0.45\textwidth}
+\vspace{6pt}
+\begin{alertblock}{Nuestra propuesta}
+Un asistente que \textbf{acerca la norma al momento de decidir}:
+\begin{itemize}
+\item responde citando documento y artículo
+\item se abstiene si no tiene respaldo
+\item \textbf{no decide por el periodista}
+\end{itemize}
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{2. Objetivos}
+\small
+\textbf{General:} \textbf{Desarrollar} un asistente conversacional que oriente a periodistas ante dilemas éticos, mediante RAG programado sobre una base vectorial propia y contrastado con un prototipo sin código, para que el profesional consulte criterios verificables y citados al decidir.
+\vspace{6pt}
+
+\begin{enumerate}
+\item \textbf{Estructurar} la base de conocimiento, mediante extracción, segmentación por artículos e indexación vectorial y léxica en PostgreSQL, para que cada respuesta cite hasta la página de origen.
+\item \textbf{Implementar} el asistente, mediante un backend serverless (búsqueda híbrida, reordenamiento, generación con citas) y un frontend React multilingüe, para responder en ES/PT/EN con trazabilidad completa.
+\item \textbf{Evaluar} el prototipo, mediante métricas de recuperación en seis configuraciones, comparación con Dify y pruebas de usuario y éticas, para elegir la mejor configuración y declarar límites.
+\end{enumerate}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{3. Estado del arte: 10 fuentes Scopus (2024--2026)}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{block}{Hallazgo clave}
+\textbf{9 de 10 no construyeron nada}: describen riesgos y principios. Solo Elkiran y Rasheed (2026) implementan un RAG, en inglés y en otro dominio.
+\end{block}
+\vspace{4pt}
+\textbf{Vacío:} no existe un asistente de ética periodística en español.
+\column{0.48\textwidth}
+\centering\includegraphics[width=\linewidth]{fig_preocupaciones.png}\\
+{\tiny Preocupaciones éticas en IA conversacional (Rahsepar Meadi et al., 2025)}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{4. De la literatura a las reglas del chatbot}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Lo que dice la literatura} & \textbf{Regla de ARIA} \\
+\midrule
+El LLM no puede justificar sus decisiones (Calderón y Herrera) & Citar documento y artículo \\
+Riesgo de respuestas inexactas (Al-Shamaileh et al.) & Abstenerse si no hay respaldo \\
+Usar conocimiento curado y justificar (Zhou et al.) & Responder solo con el contexto \\
+Homogeneización del contenido (Lamprou et al.) & Mostrar perspectivas opuestas \\
+\emph{Human-in-the-loop} (Porlezza y Schapals) & No emitir dictámenes \\
+Privacidad: 61\,\% de los estudios (Rahsepar Meadi et al.) & Advertir datos identificables \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{5. ¿Por qué RAG y no un LLM solo?}
+\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.5cm]
+  \node[caja=1.6cm] (p1) {Pregunta};
+  \node[alto=2.4cm, right=of p1] (l1) {LLM solo\\(memoria del modelo)};
+  \node[alto=2.8cm, right=of l1] (r1) {Respuesta sin fuente\\posible invención};
+  \draw[flecha] (p1) -- (l1); \draw[flecha] (l1) -- (r1);
+  \node[caja=1.6cm, below=1.1cm of p1] (p2) {Pregunta};
+  \node[caja=2.4cm, right=of p2] (b2) {Busca en\\códigos éticos};
+  \node[caja=2.4cm, right=of b2] (l2) {LLM con\\esos fragmentos};
+  \node[fin=2.8cm, right=of l2] (r2) {Respuesta con cita\\verificable};
+  \draw[flecha] (p2) -- (b2); \draw[flecha] (b2) -- (l2); \draw[flecha] (l2) -- (r2);
+  \node[left=0.2cm of p1, font=\small\bfseries, linkrojo] {Sin RAG};
+  \node[left=0.2cm of p2, font=\small\bfseries, citeverde] {Con RAG};
+\end{tikzpicture}
+\vspace{10pt}
+
+\small No entrenamos ningún modelo: el rendimiento depende del \textbf{corpus} y de la \textbf{recuperación} (Elkiran y Rasheed, 2026).\\
+Similitud: $\cos(x,y)=\dfrac{x\cdot y}{\lVert x\rVert\,\lVert y\rVert}$ \quad (mejor que la distancia euclidiana).
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{6. Dos iteraciones}
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 1.2cm]
+  \node[caja=4.6cm] (i1) {\textbf{Iteración 1 · Dify}\\sin código · rápido\\\textcolor{linkrojo}{no se puede medir ni controlar}};
+  \node[fin=4.6cm, right=of i1] (i2) {\textbf{Iteración 2 · ARIA 2.0}\\React + Supabase + RAG propio\\\textcolor{citeverde}{medible, trazable, propio}};
+  \draw[flecha] (i1) -- node[rot,above]{aprendizajes} (i2);
+\end{tikzpicture}
+\vspace{10pt}
+
+\small Dify se conserva como \textbf{motor de comparación}: en la interfaz se alterna entre los dos.\\[4pt]
+Incidencias de la iteración 1 (fragmentos rotos, cuota agotada, límite de concurrencia) motivaron la iteración 2.
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{7. Arquitectura}
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.9cm, scale=0.92, transform shape]
+  \node[caja=2.9cm] (fe) {\textbf{FRONTEND}\\React · TypeScript\\pdf.js · Netlify};
+  \node[caja=2.9cm, right=of fe] (be) {\textbf{BACKEND}\\Netlify Functions\\API + streaming};
+  \node[fin=2.9cm, right=of be] (sb) {\textbf{Supabase}\\Postgres + pgvector\\PDF en Storage};
+  \node[caja=1.9cm, below=1.0cm of be, xshift=-3.3cm, fill=white] (g) {\textbf{Gemini}\\embeddings};
+  \node[caja=1.7cm, right=0.25cm of g, fill=white] (j) {\textbf{Jina}\\reranker};
+  \node[caja=2.0cm, right=0.25cm of j, fill=white] (q) {\textbf{Groq}\\gpt-oss-120b};
+  \node[caja=1.7cm, right=0.25cm of q, fill=white, dashed] (t) {Tavily\\web};
+  \node[caja=1.7cm, right=0.25cm of t, fill=white, dashed] (d) {Dify\\comparar};
+  \draw[flecha] (fe) -- (be); \draw[flecha] (be) -- (sb);
+  \foreach \n in {g,j,q,t,d} \draw[flecha] (be.south) -- (\n.north);
+\end{tikzpicture}
+\vspace{6pt}
+
+\footnotesize Las claves solo viven en el backend · RLS sin acceso público · dos sitios Netlify (FRONTEND / BACKEND)
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{8. Cómo encuentra la respuesta}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\begin{enumerate}
+\item Pregunta $\rightarrow$ \textbf{vector} (768 dim, normalizado)
+\item \textbf{Búsqueda híbrida}: pgvector + texto completo
+\item Fusión \textbf{RRF}: $\dfrac{1}{k+r_{\text{léx}}}+\dfrac{1}{k+r_{\text{sem}}}$
+\item \textbf{Reranker} elige 6 fuentes
+\item \textbf{Nivel de respaldo}: alto · parcial · sin respaldo
+\item \textbf{LLM} responde con citas [n]
+\end{enumerate}
+\column{0.46\textwidth}
+\begin{block}{Por qué híbrida}
+Los códigos usan términos literales (\emph{secreto profesional}) $\rightarrow$ léxica.\\
+Las preguntas los parafrasean $\rightarrow$ semántica.
+\end{block}
+\begin{alertblock}{Producto interno = coseno}
+Con vectores normalizados; mejor que euclidiana (Elkiran y Rasheed, 2026).
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{9. Demo: cita verificable}
+\centering
+\includegraphics[width=0.49\linewidth]{captura_consulta.png}\hfill
+\includegraphics[width=0.49\linewidth]{captura_verificacion.png}\\[4pt]
+\footnotesize Cada [n] abre el fragmento y el \textbf{PDF original en la página exacta} · capturas de las pruebas con documentos de prueba
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{10. Más allá del chat}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Corpus}: subir PDF con metadatos; segmentación por artículo en el navegador
+\item \textbf{Adjuntos}: imagen (visión), PDF, TXT
+\item \textbf{ES / PT / EN}: idioma detectado, citas en original
+\item \textbf{Informe PDF} de cada análisis (declaración de uso de IA)
+\item \textbf{Panel}: uso, latencia, satisfacción
+\item Claro / oscuro · móvil
+\end{itemize}
+\column{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth]{captura_informe.png}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{11. Evaluación integrada}
+\small
+\begin{columns}[T]
+\column{0.52\textwidth}
+Banco de preguntas con documento esperado $\times$ \textbf{6 configuraciones}:\\
+\{híbrida, semántica, léxica\} $\times$ \{con, sin\} reranker
+\vspace{6pt}
+
+$\text{MRR}=\frac{1}{|Q|}\sum \frac{1}{\text{rango}_i}$ \quad Hit@k \quad nDCG@k \quad latencia
+\vspace{6pt}
+
+Exporta CSV · guarda en la base · compara con Dify
+\column{0.44\textwidth}
+\begin{block}{Ético}
+\begin{itemize}
+\item Señalización de falta de respaldo
+\item Verificabilidad de citas
+\item Estabilidad ante posturas
+\end{itemize}
+\end{block}
+\end{columns}
+\vspace{6pt}
+\footnotesize\textcolor{gray}{Resultados: se presentan con el corpus real en la defensa (tabla del informe).}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{12. Rúbrica del reto}
+\centering\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Criterio} & \textbf{\%} & \textbf{Evidencia} \\
+\midrule
+Funcionamiento técnico & 20 & Desplegado, \texttt{/api/health}, pruebas unitarias e integración \\
+Calidad de respuestas & 20 & Protocolo 4 fases, perspectivas, corpus en 3 capas \\
+Recuperación y trazabilidad & 15 & Híbrida + reranker, citas con página, MRR/nDCG \\
+Fuera de dominio & 10 & Rechazo explícito y etiqueta de respaldo \\
+Experiencia de usuario & 10 & Claro/oscuro, móvil, ES/PT/EN, verificación lateral \\
+Arquitectura y código & 10 & FRONTEND/BACKEND, TypeScript, SQL versionado \\
+Seguridad & 5 & RLS, claves en servidor, avisos de privacidad \\
+Documentación & 5 & Informe, README, guía de despliegue \\
+Innovación & 5 & Dify vs RAG propio, evaluación integrada, informe de uso \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{13. Limitaciones y trabajo futuro}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Limitaciones}
+\begin{itemize}\small
+\item Una sola referencia técnica (inglés)
+\item Relevancia medida por documento
+\item Planes gratuitos: cuota y tiempo
+\item Umbrales de respaldo por calibrar
+\item Sin instrumento ético validado
+\end{itemize}
+\column{0.45\textwidth}
+\textbf{Siguiente}
+\begin{itemize}\small
+\item Capa de \textbf{casos} con el proyecto macro
+\item Calibrar umbrales con el banco
+\item Prueba con usuarios reales
+\item Ampliar corpus PT / EN
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{Conclusión}
+\begin{block}{}
+\large La literatura dice \textbf{por qué}; ARIA muestra \textbf{cómo}.\\[6pt]
+\normalsize Un asistente que \textbf{cita hasta la página}, \textbf{distingue lo que tiene respaldo}, \textbf{no decide por el periodista} y \textbf{se puede medir}.
+\end{block}
+\vspace{10pt}
+\centering\Large\color{azulutpl} ¡Gracias! · Demo en vivo
+\end{frame}
+
+\end{document}

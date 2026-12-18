@@ -1,0 +1,111 @@
+[
+  {
+    "title": "RSF Carta de París sobre la IA y el periodismo",
+    "organization": "Reporteros Sin Fronteras",
+    "country": "Internacional",
+    "year": 2023,
+    "doc_type": "declaracion",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://rsf.org/sites/default/files/medias/file/2023/11/Carta%20de%20Par%C3%ADs%20sobre%20la%20IA%20y%20el%20periodismo_0.pdf",
+    "alt": [
+      "https://rsf.org/sites/default/files/medias/file/2023/11/Carta%20de%20Pari%CC%81s%20sobre%20la%20IA%20y%20el%20periodismo_0.pdf",
+      "https://rsf.org/sites/default/files/medias/file/2023/11/Carta%20de%20Par%C3%ADs%20sobre%20la%20IA%20y%20el%20periodismo.pdf"
+    ]
+  },
+  {
+    "title": "RSF Carta de Paris sobre IA e jornalismo",
+    "organization": "Repórteres Sem Fronteiras",
+    "country": "Internacional",
+    "year": 2023,
+    "doc_type": "declaracion",
+    "layer": "guia",
+    "language": "pt",
+    "url": "https://rsf.org/sites/default/files/medias/file/2023/11/Carte%20de%20Paris%20sobre%20IA%20e%20jornalismo_0.pdf"
+  },
+  {
+    "title": "UNESCO Recomendación sobre la ética de la IA",
+    "organization": "UNESCO",
+    "country": "Internacional",
+    "year": 2021,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://digitallibrary.un.org/record/4062376/files/1416674-ES.pdf"
+  },
+  {
+    "title": "UNESCO Periodismo, noticias falsas y desinformación",
+    "organization": "UNESCO",
+    "country": "Internacional",
+    "year": 2018,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://digitallibrary.un.org/record/1641987/files/373349spa.pdf"
+  },
+  {
+    "title": "U. Valencia Guía de uso de la IA en periodismo",
+    "organization": "Universitat de València",
+    "country": "España",
+    "year": 2024,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://laboratoriodeperiodismo.org/wp-content/uploads/2024/09/9788491336969.pdf"
+  },
+  {
+    "title": "UNAV Uso ético de la IA en periodismo",
+    "organization": "Universidad de Navarra",
+    "country": "España",
+    "year": null,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://www.unav.edu/documents/d/guest/uso-etico-ia-periodismo"
+  },
+  {
+    "title": "FOPEA Código de Ética",
+    "organization": "Foro de Periodismo Argentino",
+    "country": "Argentina",
+    "year": null,
+    "doc_type": "codigo",
+    "layer": "normativo",
+    "language": "es",
+    "url": "https://fopea.org/wp-content/uploads/2023/11/codigo-de-etica-fopea.pdf"
+  },
+  {
+    "title": "CIDH Declaración de Principios sobre Libertad de Expresión",
+    "organization": "Comisión Interamericana de Derechos Humanos",
+    "country": "Américas",
+    "year": 2000,
+    "doc_type": "declaracion",
+    "layer": "normativo",
+    "language": "es",
+    "url": "https://media.sipiapa.org/adjuntos/185/documentos/001/790/0001790397.pdf"
+  },
+  {
+    "title": "OPS-OMS Prevención del suicidio: recurso para medios",
+    "organization": "OPS / OMS",
+    "country": "Américas",
+    "year": 2018,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://iris.paho.org/bitstream/handle/10665.2/49121/OPSNMH180021_spa.pdf?sequence=1",
+    "alt": [
+      "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/INTOR/prevencion-suicidio-medios-comunicacion.pdf",
+      "https://infocop.es/wp-content/uploads/2024/09/9789275327791_spa.pdf",
+      "https://iris.paho.org/bitstream/handle/10665.2/49121/OPSNMH180021_spa.pdf"
+    ]
+  },
+  {
+    "title": "UNICEF Directrices éticas para informar sobre la infancia",
+    "organization": "UNICEF",
+    "country": "Internacional",
+    "year": null,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "url": "https://perio.unlp.edu.ar/catedras/wp-content/uploads/sites/138/2020/05/mx_directrices_eticas_unicef_para_informar_sobre_infancia.pdf"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "aria-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "API de ARIA: RAG propio (Supabase pgvector + Gemini embeddings + Jina reranker + Groq, con Gemini Flash de respaldo) en Netlify Functions",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "dev:netlify": "netlify dev",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

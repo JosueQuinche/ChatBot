@@ -1,0 +1,14 @@
+node_modules/
+
+# Claves: nunca se suben
+.env
+.env.*
+!.env.example
+
+# Compilados y carpetas de las plataformas
+FRONTEND/dist/
+.netlify
+.vercel
+
+# Resultados locales de las pruebas con datos reales (súbelos solo si quieres)
+DOCUMENTACION/pruebas/*.csv

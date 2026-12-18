@@ -1,0 +1,243 @@
+[
+  {
+    "title": "Argentina Normas para el ejercicio periodístico (resumen)",
+    "organization": "Equipo ARIA",
+    "country": "Argentina",
+    "year": null,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "file": "../../corpus/argentina-normas-ejercicio-periodistico.pdf"
+  },
+  {
+    "title": "ADEPA Guía para el uso de la IA en los medios argentinos",
+    "organization": "ADEPA",
+    "country": "Argentina",
+    "year": null,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "file": "../../corpus/adepa-guia-uso-ia-medios-argentinos.pdf"
+  },
+  {
+    "title": "Argentina Ley 25.326 de Protección de Datos Personales",
+    "organization": "Congreso de la Nación Argentina",
+    "country": "Argentina",
+    "year": 2000,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "file": "../../corpus/argentina-ley-25326-proteccion-datos-personales.pdf"
+  },
+  {
+    "title": "Argentina Estatuto del Periodista Profesional (Ley 12.908)",
+    "organization": "Congreso de la Nación Argentina",
+    "country": "Argentina",
+    "year": 1946,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "file": "../../corpus/argentina-ley-12908-estatuto-periodista-profesional.pdf"
+  },
+  {
+    "title": "Argentina Ley 11.723 de Propiedad Intelectual",
+    "organization": "Congreso de la Nación Argentina",
+    "country": "Argentina",
+    "year": 1933,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "file": "../../corpus/argentina-ley-11723-propiedad-intelectual.pdf"
+  },
+  {
+    "title": "Argentina Constitución de la Nación Argentina",
+    "organization": "Congreso de la Nación Argentina",
+    "country": "Argentina",
+    "year": 1994,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "file": "../../corpus/argentina-constitucion-nacional.pdf"
+  },
+  {
+    "title": "ADEPA Inteligencia artificial y medios argentinos 2026",
+    "organization": "ADEPA",
+    "country": "Argentina",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "file": "../../corpus/adepa-ia-y-medios-argentinos-2026.pdf"
+  },
+  {
+    "title": "Argentina Ley 26.522 de Servicios de Comunicación Audiovisual",
+    "organization": "Congreso de la Nación Argentina",
+    "country": "Argentina",
+    "year": 2009,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "file": "../../corpus/argentina-ley-26522-servicios-comunicacion-audiovisual.pdf",
+    "prioridad": 9
+  },
+  {
+    "title": "Brasil Resumen inicial: marco normativo y ética periodística digital",
+    "organization": "Documento de referencia del proyecto («Otros países»)",
+    "country": "Brasil",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 2,
+    "file": "../../corpus/otros-paises-brasil-resumen.pdf"
+  },
+  {
+    "title": "Colombia Resumen inicial: marco normativo y ética periodística digital",
+    "organization": "Documento de referencia del proyecto («Otros países»)",
+    "country": "Colombia",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 2,
+    "file": "../../corpus/otros-paises-colombia-resumen.pdf"
+  },
+  {
+    "title": "Ecuador Resumen inicial: marco normativo y ética periodística digital",
+    "organization": "Documento de referencia del proyecto («Otros países»)",
+    "country": "Ecuador",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 2,
+    "file": "../../corpus/otros-paises-ecuador-resumen.pdf"
+  },
+  {
+    "title": "México Resumen inicial: marco normativo y ética periodística digital",
+    "organization": "Documento de referencia del proyecto («Otros países»)",
+    "country": "México",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 2,
+    "file": "../../corpus/otros-paises-mexico-resumen.pdf"
+  },
+  {
+    "title": "Perú Resumen inicial: marco normativo y ética periodística digital",
+    "organization": "Documento de referencia del proyecto («Otros países»)",
+    "country": "Perú",
+    "year": 2026,
+    "doc_type": "manual",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 2,
+    "file": "../../corpus/otros-paises-peru-resumen.pdf"
+  },
+  {
+    "title": "Brasil Lei 12.965/2014 Marco Civil da Internet",
+    "organization": "Congresso Nacional do Brasil",
+    "country": "Brasil",
+    "year": 2014,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "pt",
+    "prioridad": 3,
+    "file": "../../corpus/brasil-lei-12965-marco-civil-internet.pdf",
+    "url": "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/lei_12.965-2014_estabelece_principios_garantias_direitos_e_deveres_para_o_uso_da_internet_no_brasil.pdf"
+  },
+  {
+    "title": "FENAJ Código de Ética dos Jornalistas Brasileiros",
+    "organization": "Federação Nacional dos Jornalistas (FENAJ)",
+    "country": "Brasil",
+    "year": 2007,
+    "doc_type": "codigo",
+    "layer": "normativo",
+    "language": "pt",
+    "prioridad": 3,
+    "file": "../../corpus/brasil-fenaj-codigo-etica-jornalistas.pdf",
+    "url": "https://fenaj.org.br/wp-content/uploads/2016/08/codigo_de_etica_dos_jornalistas_brasileiros.pdf",
+    "alt": [
+      "https://fenaj.org.br/wp-content/uploads/2016/08/codigo_de_etica_dos_jornalistas_brasileiros-1.pdf"
+    ]
+  },
+  {
+    "title": "Brasil LGPD Ley General de Protección de Datos Personales (versión en español)",
+    "organization": "Autoridad Nacional de Protección de Datos (ANPD)",
+    "country": "Brasil",
+    "year": 2018,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "prioridad": 5,
+    "file": "../../corpus/brasil-lgpd-ley-proteccion-datos-es.pdf",
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/lei-lgpd-em-espanhol-atualizada-pos-lei-no-15-352.pdf/@@display-file/file"
+  },
+  {
+    "title": "Ecuador Ley Orgánica de Comunicación (reforma 2019)",
+    "organization": "Asamblea Nacional del Ecuador",
+    "country": "Ecuador",
+    "year": 2019,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "prioridad": 5,
+    "file": "../../corpus/ecuador-ley-organica-comunicacion.pdf",
+    "url": "https://www.asambleanacional.gob.ec/es/system/files/ro-ref-comunicacion-432s_20_02_2019.pdf",
+    "alt": [
+      "https://www.telecomunicaciones.gob.ec/wp-content/uploads/2020/01/Ley-Organica-de-Comunicaci%C3%B3n.pdf"
+    ]
+  },
+  {
+    "title": "México Ética y autorregulación de los medios (CDHCM)",
+    "organization": "Comisión de Derechos Humanos de la Ciudad de México",
+    "country": "México",
+    "year": 2015,
+    "doc_type": "guia",
+    "layer": "guia",
+    "language": "es",
+    "prioridad": 5,
+    "file": "../../corpus/mexico-cdhcm-etica-autorregulacion.pdf",
+    "url": "https://cdhcm.org.mx/wp-content/uploads/2015/06/etica-y-autorregulacion.pdf"
+  },
+  {
+    "title": "Perú Ley de Radio y Televisión (Ley 28278)",
+    "organization": "Congreso de la República del Perú",
+    "country": "Perú",
+    "year": 2004,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "prioridad": 5,
+    "file": "../../corpus/peru-ley-radio-television.pdf",
+    "url": "https://www2.congreso.gob.pe/sicr/cendocbib/con2_uibd.nsf/64F8FA6092F905AF05257853005A7D80/$FILE/LEY_DE_RADIO_Y_TELEVISI%C3%93N.pdf"
+  },
+  {
+    "title": "Ecuador Constitución de la República (actualizada a 2021)",
+    "organization": "Asamblea Constituyente del Ecuador",
+    "country": "Ecuador",
+    "year": 2008,
+    "doc_type": "ley",
+    "layer": "normativo",
+    "language": "es",
+    "prioridad": 8,
+    "file": "../../corpus/ecuador-constitucion.pdf",
+    "url": "https://www.defensa.gob.ec/wp-content/uploads/downloads/2021/02/Constitucion-de-la-Republica-del-Ecuador_act_ene-2021.pdf"
+  },
+  {
+    "title": "Brasil Código de Autorregulación Publicitaria (CONAR)",
+    "organization": "Consejo Nacional de Autorregulación Publicitaria (CONAR)",
+    "country": "Brasil",
+    "year": 2026,
+    "doc_type": "codigo",
+    "layer": "normativo",
+    "language": "pt",
+    "prioridad": 8,
+    "file": "../../corpus/brasil-conar-codigo-autorregulacion.pdf",
+    "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/08/Codigo_CONAR_2026.pdf",
+    "alt": [
+      "https://www.gov.br/secom/pt-br/acesso-a-informacao/legislacao/ca2digobrasdeautoregulanovo.pdf"
+    ]
+  }
+]

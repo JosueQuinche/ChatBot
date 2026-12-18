@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix FRONTEND install",
+  "buildCommand": "npm --prefix FRONTEND run build",
+  "outputDirectory": "FRONTEND/dist",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 60,
+      "includeFiles": "BACKEND/{lib,netlify}/**"
+    }
+  },
+  "rewrites": [{ "source": "/api/:path*", "destination": "/api?__path=:path*" }]
+}
